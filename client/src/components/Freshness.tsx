@@ -1,4 +1,4 @@
-import { RefreshCw, WifiOff } from 'lucide-react';
+import { WifiOff } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { type LiveData, useNow } from '../lib/api.ts';
 import { formatAge } from '../lib/format.ts';
@@ -18,22 +18,16 @@ export function StaleNotice({ live }: { live: LiveData<unknown> }) {
   if (live.data === null || !(live.failed || live.stale)) return null;
   return (
     <p role="status" className="rounded-xl bg-caution p-3 leading-snug font-bold text-on-caution">
-      No pudimos actualizar. Estos son los últimos datos que tenemos.
+      No pudimos actualizar. Estos son los últimos datos; seguimos intentando.
     </p>
   );
 }
 
-/** La antigüedad del dato y el botón para refrescar a mano. */
+/** La antigüedad del dato. No hay botón para refrescar: `useLiveData` lo hace solo. */
 export function Freshness({ live }: { live: LiveData<unknown> }) {
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between gap-3">
-        <UpdatedAgo live={live} />
-        <button type="button" onClick={live.refresh} className="btn shrink-0 px-4 text-accent">
-          <RefreshCw aria-hidden size={22} className={live.loading ? 'animate-spin' : ''} />
-          Actualizar
-        </button>
-      </div>
+      <UpdatedAgo live={live} />
       <StaleNotice live={live} />
     </div>
   );

@@ -38,6 +38,7 @@ Con la dirección `http://` de tu Wi-Fi se crea un acceso directo, pero los nave
 
 ## Comodidades
 
+- **Se actualiza sola:** cada 25 segundos mientras está a la vista, al volver a abrirla y al recuperar internet.
 - **Opciones:** en la cabecera. Reúne el tema (claro, oscuro o automático), el tamaño de letra, la vibración, la guía para ponerla en la pantalla de inicio y el Modo Demo.
 - **Mi equipo:** su nombre queda en la cabecera, su partido va hasta arriba en *Hoy* mientras no termine, y la *Tabla* empieza con su lugar, puntos y zona.
 - **Aviso de gol:** aparece 12 segundos si el marcador sube mientras se ve el partido. La vibración se apaga en *Opciones*; en iPhone no aparece porque Safari no la permite.

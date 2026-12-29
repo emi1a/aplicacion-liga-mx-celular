@@ -1,4 +1,4 @@
-import { ArrowLeft, RefreshCw, Share2 } from 'lucide-react';
+import { ArrowLeft, Share2 } from 'lucide-react';
 import { useContext, useEffect, useState } from 'react';
 import type { Match, MatchDetail, MatchSide } from '../../../shared/types.ts';
 import { Crest } from '../components/Crest.tsx';
@@ -77,9 +77,6 @@ export function MatchScreen({ id, backTo, vibrates }: { id: string; backTo: stri
         <a href={backTo} className="mr-auto flex min-h-13 items-center gap-1.5 rounded-xl px-2 font-bold active:bg-soft">
           <ArrowLeft aria-hidden size={26} className="shrink-0" /> Regresar
         </a>
-        <button type="button" aria-label="Actualizar" title="Actualizar" onClick={live.refresh} className="btn w-13 shrink-0">
-          <RefreshCw aria-hidden size={24} className={live.loading ? 'animate-spin' : ''} />
-        </button>
         {match && (
           <button
             type="button"
