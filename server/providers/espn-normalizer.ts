@@ -7,15 +7,18 @@ import type {
   MatchStatus,
   Side,
   Standings,
+  TeamStatRow,
   Zone,
 } from '../../shared/types.ts';
-import { toTeam } from '../teams.ts';
+import { toStatRows } from '../stats.ts';
+import { shortName, toTeam } from '../teams.ts';
 import type {
   EspnCompetition,
   EspnCompetitor,
   EspnDetail,
   EspnPlay,
   EspnRoster,
+  EspnRosterEntry,
   EspnStandings,
   EspnStatus,
   EspnSummary,
@@ -102,13 +105,20 @@ export function toPosition(name: string | undefined): string | null {
 function toLineup(roster: EspnRoster | undefined): Lineup | null {
   const entries = roster?.roster ?? [];
   if (!entries.some((entry) => entry.starter)) return null;
+  const toPlace = (value: unknown) => {
+    const place = toNumber(value);
+    return place !== null && place >= 1 && place <= 11 ? place : null;
+  };
+  const nameOf = (entry: EspnRosterEntry) => entry.athlete?.displayName ?? 'Jugador por confirmar';
   const players = entries.map((entry, index) => ({
     starter: entry.starter ?? false,
     player: {
       id: entry.athlete?.id ?? `${roster?.homeAway}-${index}`,
-      name: entry.athlete?.displayName ?? 'Jugador por confirmar',
+      name: nameOf(entry),
+      shortName: entry.athlete?.lastName ?? shortName(nameOf(entry)),
       number: entry.jersey ?? null,
       position: toPosition(entry.position?.name),
+      formationPlace: toPlace(entry.formationPlace),
       cameOn: entry.subbedIn === true,
       wentOff: entry.subbedOut === true,
     },
@@ -290,6 +300,15 @@ function toEvents(summary: EspnSummary, competition: EspnCompetition | undefined
   return withRunningScore(events);
 }
 
+function toStats(summary: EspnSummary, match: Match): TeamStatRow[] {
+  // Antes de comenzar, ESPN pone ahí los números del torneo y no los del partido.
+  if (match.home.score === null) return [];
+  return toStatRows((side, { espn }) => {
+    const team = summary.boxscore?.teams?.find((item) => item.homeAway === side);
+    return toNumber(team?.statistics?.find((item) => item.name === espn)?.displayValue?.replace('%', ''));
+  });
+}
+
 /**
  * @param base El mismo partido según el marcador general: completa lo que el
  * detalle no trae (jornada, estadio, minuto).
@@ -312,6 +331,7 @@ export function toMatchDetail(summary: EspnSummary, base: Match | null = null): 
     match,
     events: toEvents(summary, competition, match.status === 'finished'),
     lineups: { home: toLineup(roster('home')), away: toLineup(roster('away')) },
+    stats: toStats(summary, match),
   };
 }
 

@@ -36,6 +36,11 @@ const byAlias = new Map(
   KNOWN_TEAMS.flatMap((team) => [team.name, ...team.aliases].map((alias) => [simplify(alias), team] as const)),
 );
 
+/** Todo menos el nombre de pila: "K. Walker" → "Walker"; "Kenedy" se queda igual. */
+export function shortName(name: string): string {
+  return name.trim().replace(/^\S+\s+/, '');
+}
+
 export function toTeam(rawName: string | null | undefined, logo: string | null | undefined): Team {
   const name = rawName?.trim() || 'Por definir';
   const known = byAlias.get(simplify(name));

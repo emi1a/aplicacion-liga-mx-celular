@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { NotFoundError } from '../server/http.ts';
 import { afToDetail, afToRounds, afToStandings, type AfFixture } from '../server/providers/api-football.ts';
-import { DEMO_LOOP_SECONDS, demoClock, demoEvents, DemoProvider } from '../server/providers/demo.ts';
+import { DEMO_LOOP_SECONDS, demoClock, demoEvents, DemoProvider, demoStats } from '../server/providers/demo.ts';
+import { pitchRows } from '../client/src/lib/lineup.ts';
 import { FallbackProvider } from '../server/providers/fallback.ts';
 import type { MatchProvider } from '../server/providers/provider.ts';
 
@@ -40,6 +41,33 @@ describe('API-Football', () => {
     ]);
     expect(lineups.home).toBeNull();
     expect(lineups.away).toMatchObject({ coach: 'El Profe', starters: [{ position: 'Delantero', wentOff: true }], substitutes: [{ cameOn: true }] });
+  });
+
+  it('traduce la cuadrícula y las estadísticas', () => {
+    const raw = structuredClone(fixture);
+    const away = raw.lineups![0]!;
+    away.formation = '4-2-3-1';
+    away.startXI = [
+      { player: { id: 1, name: 'K. Walker', number: 2, pos: 'D', grid: '2:4' } },
+      { player: { id: 2, name: 'Rodri', number: 16, pos: 'M', grid: '3:1' } },
+      { player: { id: 3, name: 'X', number: 1, pos: 'G', grid: null } },
+    ];
+    raw.statistics = [
+      { team: { id: 2278 }, statistics: [{ type: 'Ball Possession', value: '42%' }, { type: 'Fouls', value: 9 }, { type: 'Red Cards', value: null }] },
+      { team: { id: 2287 }, statistics: [{ type: 'Ball Possession', value: '58%' }, { type: 'Fouls', value: 11 }, { type: 'Red Cards', value: 1 }] },
+    ];
+    const { lineups, stats } = afToDetail(raw);
+    expect(lineups.away?.starters).toMatchObject([
+      { shortName: 'Walker', formationPlace: 2 },
+      { shortName: 'Rodri', formationPlace: 4 },
+      { formationPlace: null },
+    ]);
+    expect(stats).toMatchObject([
+      { label: 'Posesión', home: 58, away: 42, percent: true },
+      { label: 'Faltas', home: 11, away: 9, percent: false },
+      { label: 'Tarjetas rojas', home: 1, away: 0 },
+    ]);
+    expect(afToDetail(fixture).stats).toEqual([]);
   });
 
   it('agrupa jornadas y elige la tabla del torneo en curso', () => {
@@ -83,6 +111,28 @@ describe('Modo Demo', () => {
     }
     const kinds = new Set(demoEvents(demoClock(DEMO_LOOP_SECONDS - 1)).map((event) => event.kind));
     expect([...kinds].sort()).toEqual(['goal', 'penalty-missed', 'period', 'red', 'substitution', 'var', 'yellow']);
+  });
+
+  it('las estadísticas crecen con el partido y cuadran con los eventos', () => {
+    let previous = new Map<string, number>();
+    for (let second = 0; second < DEMO_LOOP_SECONDS; second++) {
+      const clock = demoClock(second);
+      const stats = demoStats(clock, demoEvents(clock));
+      expect(stats).toHaveLength(11);
+      const totals = new Map(stats.filter((row) => !row.percent).flatMap((row) => [[`${row.id}-home`, row.home], [`${row.id}-away`, row.away]] as const));
+      for (const [key, value] of totals) expect(value, `${key} al segundo ${second}`).toBeGreaterThanOrEqual(previous.get(key) ?? 0);
+      previous = totals;
+    }
+    expect(Object.fromEntries(previous)).toMatchObject({ 'yellowCards-home': 1, 'yellowCards-away': 1, 'redCards-away': 1, 'shotsOnTarget-home': 7 });
+  });
+
+  it.each(['demo-vivo', 'demo-previo'])('los titulares de %s quedan en su lugar', async (id) => {
+    const { lineups } = (await new DemoProvider(0).getMatch(id)).data;
+    for (const lineup of [lineups.home!, lineups.away!]) {
+      expect(pitchRows(lineup).slice(1).map((row) => row.length).join('-')).toBe(lineup.formation);
+      expect(pitchRows(lineup).flat()).toEqual(lineup.starters);
+      expect(lineup.starters[0]?.position).toBe('Portero');
+    }
   });
 
   it('ofrece partido en vivo, alineación previa y alineación sin publicar', async () => {

@@ -24,6 +24,7 @@ export interface EspnStatus {
 export interface EspnAthlete {
   id?: string;
   displayName?: string;
+  lastName?: string;
 }
 
 export interface EspnDetail {
@@ -81,6 +82,8 @@ export interface EspnRosterEntry {
   position?: { name?: string; abbreviation?: string };
   subbedIn?: boolean;
   subbedOut?: boolean;
+  /** Del 1 al 11 en los titulares y 0 en los suplentes; llega como texto. */
+  formationPlace?: string | number;
 }
 
 export interface EspnRoster {
@@ -90,10 +93,16 @@ export interface EspnRoster {
   coach?: EspnAthlete | EspnAthlete[];
 }
 
+export interface EspnBoxscoreTeam {
+  homeAway?: string;
+  statistics?: { name?: string; displayValue?: string }[];
+}
+
 export interface EspnSummary {
   header?: { id?: string; competitions?: EspnCompetition[] };
   gameInfo?: { venue?: { fullName?: string } };
   rosters?: EspnRoster[];
+  boxscore?: { teams?: EspnBoxscoreTeam[] };
   keyEvents?: EspnPlay[];
   commentary?: { play?: EspnPlay }[];
   shootout?: { id?: string; shots?: { id?: string; player?: string; shotNumber?: number; didScore?: boolean }[] }[];

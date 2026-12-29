@@ -10,7 +10,7 @@ const Booking = ({ color }: { color: string }) => (
 function describe(event: MatchEvent): { title: string; border: string; icon: ReactNode } {
   switch (event.kind) {
     case 'goal':
-      return { title: '¡Gol!', border: 'border-good', icon: <Goal aria-hidden size={28} className="text-good" /> };
+      return { title: '¡GOOOOL!', border: 'border-good', icon: null };
     case 'substitution':
       return { title: 'Cambio', border: 'border-blue-500', icon: null };
     case 'yellow':
@@ -42,14 +42,23 @@ function EventCard({ event, detail }: { event: MatchEvent; detail: MatchDetail }
 
   const team = event.side && detail.match[event.side].team;
   return (
-    <li className={`rounded-2xl border-2 border-l-8 bg-card p-4 ${border}`}>
-      <div className="flex items-center gap-2">
-        {icon}
-        <h3 className="mr-auto text-lg leading-tight font-extrabold">{title}</h3>
-        {event.minute && (
-          <span className="shrink-0 rounded-lg bg-badge px-2.5 py-1 font-bold text-white">Min {event.minute}'</span>
-        )}
-      </div>
+    <li className={`overflow-hidden rounded-2xl border-2 border-l-8 bg-card p-4 ${border}`}>
+      {event.kind === 'goal' ? (
+        <div className="-mx-4 -mt-4 bg-live px-4 py-3 text-on-live">
+          <h3 className="flex items-center gap-2 text-[min(1.3rem,6.2vw)] leading-tight font-extrabold">
+            <Goal aria-hidden size={30} className="shrink-0" />
+            {title}{event.minute && ` • Min ${event.minute}'`}
+          </h3>
+        </div>
+      ) : (
+        <div className="flex items-center gap-2">
+          {icon}
+          <h3 className="mr-auto text-lg leading-tight font-extrabold">{title}</h3>
+          {event.minute && (
+            <span className="shrink-0 rounded-lg bg-badge px-2.5 py-1 font-bold text-white">Min {event.minute}'</span>
+          )}
+        </div>
+      )}
 
       {event.kind === 'substitution' ? (
         <div className="mt-3 space-y-2">
@@ -77,8 +86,10 @@ function EventCard({ event, detail }: { event: MatchEvent; detail: MatchDetail }
         </p>
       )}
       {event.score && (
-        <p className="mt-2 font-bold">
-          {detail.match.home.team.name} {event.score.home} – {event.score.away} {detail.match.away.team.name}
+        <p className="-mx-2 mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-xl bg-good-soft px-1 py-2 text-center text-[min(1rem,4.4vw)] leading-tight font-extrabold text-on-good-soft">
+          <span className="min-w-0">{detail.match.home.team.name}</span>{' '}
+          <span className="text-2xl whitespace-nowrap tabular-nums">{event.score.home} – {event.score.away}</span>{' '}
+          <span className="min-w-0">{detail.match.away.team.name}</span>
         </p>
       )}
     </li>

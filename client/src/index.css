@@ -50,6 +50,9 @@
   --color-zone-play-in: #fffbeb;
   --color-crest: transparent;
   --color-focus: #1d4ed8;
+  --color-pitch: #2f7d4a;
+  --color-pitch-line: rgb(255 255 255 / 0.55);
+  --color-pitch-label: rgb(2 6 23 / 0.78);
 
   @keyframes live {
     50% {
@@ -106,6 +109,8 @@ html[data-theme='oscuro'] {
   --color-zone-play-in: #45351c;
   --color-crest: #e2e8f0;
   --color-focus: #93c5fd;
+  --color-pitch: #1d5a37;
+  --color-pitch-line: rgb(255 255 255 / 0.4);
 }
 
 html {

@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, Clock } from 'lucide-react';
 import { useState } from 'react';
 import type { MatchDetail, Player, Side } from '../../../shared/types.ts';
 import { Crest } from './Crest.tsx';
+import { PitchLineup } from './PitchLineup.tsx';
 
 function PlayerRow({ player }: { player: Player }) {
   return (
@@ -57,6 +58,8 @@ export function Lineups({ detail }: { detail: MatchDetail }) {
 
   return (
     <div className="space-y-4">
+      <PitchLineup detail={detail} />
+      <h2 className="pt-2 text-xl leading-tight font-extrabold">Técnico y suplentes</h2>
       <div className="grid grid-cols-2 gap-3">
         {(['home', 'away'] as const).map((value) => (
           <button
@@ -85,11 +88,7 @@ export function Lineups({ detail }: { detail: MatchDetail }) {
           <div className="rounded-2xl border-2 border-line bg-card p-4">
             <p className="text-muted">Director Técnico</p>
             <p className="text-lg font-bold">{lineup.coach ?? 'Sin información por ahora'}</p>
-            {lineup.formation && (
-              <p className="mt-2">Formación: <strong>{lineup.formation}</strong></p>
-            )}
           </div>
-          <PlayerGroup title="Titulares" players={lineup.starters} />
           <PlayerGroup title="Suplentes" players={lineup.substitutes} />
         </>
       )}

@@ -1,3 +1,4 @@
+import { FORMATIONS } from '../../shared/formations.ts';
 import type {
   Lineup,
   Match,
@@ -13,7 +14,8 @@ import type {
 import type { Cached, TtlCache } from '../cache.ts';
 import { fetchJson, NotFoundError } from '../http.ts';
 import { sortRounds, toRoundList, toToday } from '../schedule.ts';
-import { toTeam } from '../teams.ts';
+import { toStatRows } from '../stats.ts';
+import { shortName, toTeam } from '../teams.ts';
 import { detailTtl, SCOREBOARD_TTL, STANDINGS_TTL } from '../ttl.ts';
 import type { MatchProvider, Sourced } from './provider.ts';
 
@@ -34,7 +36,7 @@ interface AfPerson {
 }
 
 interface AfLineupPlayer {
-  player?: AfPerson & { number?: number | null; pos?: string | null };
+  player?: AfPerson & { number?: number | null; pos?: string | null; grid?: string | null };
 }
 
 export interface AfFixture {
@@ -64,6 +66,7 @@ export interface AfFixture {
     startXI?: AfLineupPlayer[];
     substitutes?: AfLineupPlayer[];
   }[];
+  statistics?: { team?: AfTeam; statistics?: { type?: string; value?: number | string | null }[] }[];
 }
 
 interface AfStanding {
@@ -145,6 +148,12 @@ export function afToMatch(raw: AfFixture): Match {
 
 const POSITIONS: Record<string, string> = { G: 'Portero', D: 'Defensa', M: 'Mediocampista', F: 'Delantero' };
 
+/** "2:4" es fila 2, cuarto de izquierda a derecha; se pasa a la numeración de ESPN. */
+function gridToPlace(formation: string | null | undefined, grid: string | null | undefined): number | null {
+  const [row = 0, column = 0] = (grid ?? '').split(':').map(Number);
+  return FORMATIONS[formation ?? '']?.[row - 1]?.[column - 1] ?? null;
+}
+
 const VAR_TEXT: ReadonlyArray<[RegExp, string]> = [
   [/goal (cancelled|disallowed)/i, 'Gol anulado'],
   [/goal confirmed/i, 'Gol válido'],
@@ -210,8 +219,10 @@ export function afToDetail(raw: AfFixture): MatchDetail {
     const toPlayer = ({ player }: AfLineupPlayer, index: number): Player => ({
       id: String(player?.id ?? `${key}-${index}`),
       name: player?.name ?? 'Jugador por confirmar',
+      shortName: shortName(player?.name ?? 'Jugador por confirmar'),
       number: player?.number == null ? null : String(player.number),
       position: POSITIONS[player?.pos ?? ''] ?? null,
+      formationPlace: gridToPlace(found.formation, player?.grid),
       cameOn: cameOn.has(player?.name ?? ''),
       wentOff: wentOff.has(player?.name ?? ''),
     });
@@ -222,7 +233,13 @@ export function afToDetail(raw: AfFixture): MatchDetail {
       substitutes: (found.substitutes ?? []).map(toPlayer),
     };
   };
-  return { match, events, lineups: { home: lineup('home'), away: lineup('away') } };
+  const stats = match.status === 'scheduled' ? [] : toStatRows((side, { apiFootball }) => {
+    const team = raw.statistics?.find((item) => item.team?.id === raw.teams?.[side]?.id);
+    const found = team?.statistics?.find((item) => item.type === apiFootball);
+    // Un dato presente sin valor significa cero: así llegan las tarjetas que nadie ha visto.
+    return found ? Number.parseFloat(String(found.value ?? 0)) : null;
+  });
+  return { match, events, lineups: { home: lineup('home'), away: lineup('away') }, stats };
 }
 
 export function afToRounds(fixtures: AfFixture[]): Round[] {

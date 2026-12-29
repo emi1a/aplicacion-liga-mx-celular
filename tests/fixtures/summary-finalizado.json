@@ -62,7 +62,8 @@
      "jersey": "12",
      "athlete": {
       "id": "185147",
-      "displayName": "Camilo Vargas"
+      "displayName": "Camilo Vargas",
+      "lastName": "Vargas"
      },
      "position": {
       "name": "Goalkeeper",
@@ -70,14 +71,16 @@
       "abbreviation": "G"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "1"
     },
     {
      "starter": true,
      "jersey": "28",
      "athlete": {
       "id": "225440",
-      "displayName": "Manuel Capasso"
+      "displayName": "Manuel Capasso",
+      "lastName": "Capasso"
      },
      "position": {
       "name": "Center Defender",
@@ -85,14 +88,16 @@
       "abbreviation": "CD"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "5"
     },
     {
      "starter": true,
      "jersey": "44",
      "athlete": {
       "id": "263224",
-      "displayName": "Juanjo Purata"
+      "displayName": "Juanjo Purata",
+      "lastName": "Purata"
      },
      "position": {
       "name": "Center Left Defender",
@@ -100,14 +105,16 @@
       "abbreviation": "CD-L"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "4"
     },
     {
      "starter": true,
      "jersey": "19",
      "athlete": {
       "id": "234447",
-      "displayName": "Adonis Frias"
+      "displayName": "Adonis Frias",
+      "lastName": "Frias"
      },
      "position": {
       "name": "Center Right Defender",
@@ -115,14 +122,16 @@
       "abbreviation": "CD-R"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "6"
     },
     {
      "starter": true,
      "jersey": "26",
      "athlete": {
       "id": "178839",
-      "displayName": "Aldo Rocha"
+      "displayName": "Aldo Rocha",
+      "lastName": "Rocha"
      },
      "position": {
       "name": "Center Left Midfielder",
@@ -130,14 +139,16 @@
       "abbreviation": "CM-L"
      },
      "subbedIn": false,
-     "subbedOut": true
+     "subbedOut": true,
+     "formationPlace": "8"
     },
     {
      "starter": true,
      "jersey": "18",
      "athlete": {
       "id": "364455",
-      "displayName": "Elías Montiel"
+      "displayName": "Elías Montiel",
+      "lastName": "Montiel"
      },
      "position": {
       "name": "Center Right Midfielder",
@@ -145,14 +156,16 @@
       "abbreviation": "CM-R"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "7"
     },
     {
      "starter": true,
      "jersey": "16",
      "athlete": {
       "id": "233688",
-      "displayName": "Milton Valenzuela"
+      "displayName": "Milton Valenzuela",
+      "lastName": "Valenzuela"
      },
      "position": {
       "name": "Left Midfielder",
@@ -160,14 +173,16 @@
       "abbreviation": "LM"
      },
      "subbedIn": false,
-     "subbedOut": true
+     "subbedOut": true,
+     "formationPlace": "3"
     },
     {
      "starter": true,
      "jersey": "23",
      "athlete": {
       "id": "386935",
-      "displayName": "Sergio Hernandez"
+      "displayName": "Sergio Hernandez",
+      "lastName": "Hernandez"
      },
      "position": {
       "name": "Right Midfielder",
@@ -175,14 +190,16 @@
       "abbreviation": "RM"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "2"
     },
     {
      "starter": true,
      "jersey": "9",
      "athlete": {
       "id": "309574",
-      "displayName": "Florián Monzón"
+      "displayName": "Florián Monzón",
+      "lastName": "Monzón"
      },
      "position": {
       "name": "Forward",
@@ -190,14 +207,16 @@
       "abbreviation": "F"
      },
      "subbedIn": false,
-     "subbedOut": true
+     "subbedOut": true,
+     "formationPlace": "9"
     },
     {
      "starter": true,
      "jersey": "10",
      "athlete": {
       "id": "312549",
-      "displayName": "Luís Esteves"
+      "displayName": "Luís Esteves",
+      "lastName": "Esteves"
      },
      "position": {
       "name": "Center Left Forward",
@@ -205,14 +224,16 @@
       "abbreviation": "CF-L"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "11"
     },
     {
      "starter": true,
      "jersey": "20",
      "athlete": {
       "id": "290593",
-      "displayName": "Kevin Zenón"
+      "displayName": "Kevin Zenón",
+      "lastName": "Zenón"
      },
      "position": {
       "name": "Center Right Forward",
@@ -220,14 +241,16 @@
       "abbreviation": "CF-R"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "10"
     },
     {
      "starter": false,
      "jersey": "192",
      "athlete": {
       "id": "383233",
-      "displayName": "Jesús Serrato"
+      "displayName": "Jesús Serrato",
+      "lastName": "Serrato"
      },
      "position": {
       "name": "Substitute",
@@ -235,14 +258,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "4",
      "athlete": {
       "id": "270210",
-      "displayName": "Adrián Mora"
+      "displayName": "Adrián Mora",
+      "lastName": "Mora"
      },
      "position": {
       "name": "Substitute",
@@ -250,14 +275,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "13",
      "athlete": {
       "id": "233106",
-      "displayName": "Gaddi Aguirre"
+      "displayName": "Gaddi Aguirre",
+      "lastName": "Aguirre"
      },
      "position": {
       "name": "Substitute",
@@ -265,14 +292,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "27",
      "athlete": {
       "id": "366679",
-      "displayName": "Víctor Ríos"
+      "displayName": "Víctor Ríos",
+      "lastName": "Ríos"
      },
      "position": {
       "name": "Substitute",
@@ -280,14 +309,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "17",
      "athlete": {
       "id": "271502",
-      "displayName": "José Lozano"
+      "displayName": "José Lozano",
+      "lastName": "Lozano"
      },
      "position": {
       "name": "Substitute",
@@ -295,14 +326,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": true,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "5",
      "athlete": {
       "id": "312586",
-      "displayName": "Jorge Rodríguez"
+      "displayName": "Jorge Rodríguez",
+      "lastName": "Rodríguez"
      },
      "position": {
       "name": "Substitute",
@@ -310,14 +343,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "203",
      "athlete": {
       "id": "407291",
-      "displayName": "José Martín"
+      "displayName": "José Martín",
+      "lastName": "Martín"
      },
      "position": {
       "name": "Substitute",
@@ -325,14 +360,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": true,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "22",
      "athlete": {
       "id": "291114",
-      "displayName": "Antonio Sánchez"
+      "displayName": "Antonio Sánchez",
+      "lastName": "Sánchez"
      },
      "position": {
       "name": "Substitute",
@@ -340,14 +377,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "8",
      "athlete": {
       "id": "219646",
-      "displayName": "Ryan Mmaee"
+      "displayName": "Ryan Mmaee",
+      "lastName": "Mmaee"
      },
      "position": {
       "name": "Substitute",
@@ -355,14 +394,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": true,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "58",
      "athlete": {
       "id": "12425",
-      "displayName": "Alfonso González"
+      "displayName": "Alfonso González",
+      "lastName": "González"
      },
      "position": {
       "name": "Substitute",
@@ -370,7 +411,8 @@
       "abbreviation": "SUB"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     }
    ]
   },
@@ -383,7 +425,8 @@
      "jersey": "25",
      "athlete": {
       "id": "259439",
-      "displayName": "Carlos Moreno"
+      "displayName": "Carlos Moreno",
+      "lastName": "Moreno"
      },
      "position": {
       "name": "Goalkeeper",
@@ -391,14 +434,16 @@
       "abbreviation": "G"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "1"
     },
     {
      "starter": true,
      "jersey": "2",
      "athlete": {
       "id": "268843",
-      "displayName": "Sergio Barreto"
+      "displayName": "Sergio Barreto",
+      "lastName": "Barreto"
      },
      "position": {
       "name": "Center Left Defender",
@@ -406,14 +451,16 @@
       "abbreviation": "CD-L"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "6"
     },
     {
      "starter": true,
      "jersey": "4",
      "athlete": {
       "id": "194921",
-      "displayName": "Eduardo Bauermann"
+      "displayName": "Eduardo Bauermann",
+      "lastName": "Bauermann"
      },
      "position": {
       "name": "Center Right Defender",
@@ -421,14 +468,16 @@
       "abbreviation": "CD-R"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "5"
     },
     {
      "starter": true,
      "jersey": "15",
      "athlete": {
       "id": "228355",
-      "displayName": "Francisco Venegas"
+      "displayName": "Francisco Venegas",
+      "lastName": "Venegas"
      },
      "position": {
       "name": "Left Back",
@@ -436,14 +485,16 @@
       "abbreviation": "LB"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "3"
     },
     {
      "starter": true,
      "jersey": "13",
      "athlete": {
       "id": "364454",
-      "displayName": "Jorge Berlanga"
+      "displayName": "Jorge Berlanga",
+      "lastName": "Berlanga"
      },
      "position": {
       "name": "Right Back",
@@ -451,14 +502,16 @@
       "abbreviation": "RB"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "2"
     },
     {
      "starter": true,
      "jersey": "7",
      "athlete": {
       "id": "176489",
-      "displayName": "Rodolfo Pizarro"
+      "displayName": "Rodolfo Pizarro",
+      "lastName": "Pizarro"
      },
      "position": {
       "name": "Attacking Midfielder",
@@ -466,14 +519,16 @@
       "abbreviation": "AM"
      },
      "subbedIn": false,
-     "subbedOut": true
+     "subbedOut": true,
+     "formationPlace": "10"
     },
     {
      "starter": true,
      "jersey": "26",
      "athlete": {
       "id": "326072",
-      "displayName": "Alan Bautista"
+      "displayName": "Alan Bautista",
+      "lastName": "Bautista"
      },
      "position": {
       "name": "Left Midfielder",
@@ -481,14 +536,16 @@
       "abbreviation": "LM"
      },
      "subbedIn": false,
-     "subbedOut": true
+     "subbedOut": true,
+     "formationPlace": "4"
     },
     {
      "starter": true,
      "jersey": "16",
      "athlete": {
       "id": "233978",
-      "displayName": "Christian Rivera"
+      "displayName": "Christian Rivera",
+      "lastName": "Rivera"
      },
      "position": {
       "name": "Right Midfielder",
@@ -496,14 +553,16 @@
       "abbreviation": "RM"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "8"
     },
     {
      "starter": true,
      "jersey": "23",
      "athlete": {
       "id": "127570",
-      "displayName": "Salomón Rondón"
+      "displayName": "Salomón Rondón",
+      "lastName": "Rondón"
      },
      "position": {
       "name": "Forward",
@@ -511,14 +570,16 @@
       "abbreviation": "F"
      },
      "subbedIn": false,
-     "subbedOut": true
+     "subbedOut": true,
+     "formationPlace": "9"
     },
     {
      "starter": true,
      "jersey": "11",
      "athlete": {
       "id": "229552",
-      "displayName": "Oussama Idrissi"
+      "displayName": "Oussama Idrissi",
+      "lastName": "Idrissi"
      },
      "position": {
       "name": "Attacking Midfielder Left",
@@ -526,14 +587,16 @@
       "abbreviation": "AM-L"
      },
      "subbedIn": false,
-     "subbedOut": true
+     "subbedOut": true,
+     "formationPlace": "11"
     },
     {
      "starter": true,
      "jersey": "21",
      "athlete": {
       "id": "160562",
-      "displayName": "Javier Vallejo"
+      "displayName": "Javier Vallejo",
+      "lastName": "Vallejo"
      },
      "position": {
       "name": "Attacking Midfielder Right",
@@ -541,14 +604,16 @@
       "abbreviation": "AM-R"
      },
      "subbedIn": false,
-     "subbedOut": true
+     "subbedOut": true,
+     "formationPlace": "7"
     },
     {
      "starter": false,
      "jersey": "9",
      "athlete": {
       "id": "333706",
-      "displayName": "Adrián Alcaraz"
+      "displayName": "Adrián Alcaraz",
+      "lastName": "Alcaraz"
      },
      "position": {
       "name": "Substitute",
@@ -556,14 +621,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": true,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "207",
      "athlete": {
       "id": "3145685",
-      "displayName": "Ian Josué Zavala Osorio"
+      "displayName": "Ian Josué Zavala Osorio",
+      "lastName": "Zavala Osorio"
      },
      "position": {
       "name": "Substitute",
@@ -571,14 +638,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "12",
      "athlete": {
       "id": "357437",
-      "displayName": "Sebastian Santos"
+      "displayName": "Sebastian Santos",
+      "lastName": "Santos"
      },
      "position": {
       "name": "Substitute",
@@ -586,14 +655,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": true,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "32",
      "athlete": {
       "id": "347613",
-      "displayName": "Pedro Budib"
+      "displayName": "Pedro Budib",
+      "lastName": "Budib"
      },
      "position": {
       "name": "Substitute",
@@ -601,14 +672,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "31",
      "athlete": {
       "id": "313058",
-      "displayName": "Jose Eulogio Téllez"
+      "displayName": "Jose Eulogio Téllez",
+      "lastName": "Eulogio Téllez"
      },
      "position": {
       "name": "Substitute",
@@ -616,14 +689,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "211",
      "athlete": {
       "id": "417623",
-      "displayName": "Cristóbal Hernández"
+      "displayName": "Cristóbal Hernández",
+      "lastName": "Hernández"
      },
      "position": {
       "name": "Substitute",
@@ -631,14 +706,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": true,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "206",
      "athlete": {
       "id": "3129848",
-      "displayName": "Thomas Alexander Contreras Hernández"
+      "displayName": "Thomas Alexander Contreras Hernández",
+      "lastName": "Contreras Hernández"
      },
      "position": {
       "name": "Substitute",
@@ -646,14 +723,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "6",
      "athlete": {
       "id": "302128",
-      "displayName": "Mauricio Isais"
+      "displayName": "Mauricio Isais",
+      "lastName": "Isais"
      },
      "position": {
       "name": "Substitute",
@@ -661,14 +740,16 @@
       "abbreviation": "SUB"
      },
      "subbedIn": true,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
      "jersey": "28",
      "athlete": {
       "id": "286713",
-      "displayName": "Andrés Arroyo"
+      "displayName": "Andrés Arroyo",
+      "lastName": "Arroyo"
      },
      "position": {
       "name": "Substitute",
@@ -676,7 +757,8 @@
       "abbreviation": "SUB"
      },
      "subbedIn": false,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     },
     {
      "starter": false,
@@ -691,7 +773,8 @@
       "abbreviation": "SUB"
      },
      "subbedIn": true,
-     "subbedOut": false
+     "subbedOut": false,
+     "formationPlace": "0"
     }
    ]
   }
@@ -1896,5 +1979,243 @@
     ]
    }
   }
- ]
+ ],
+ "boxscore": {
+  "teams": [
+   {
+    "homeAway": "home",
+    "statistics": [
+     {
+      "name": "foulsCommitted",
+      "displayValue": "12"
+     },
+     {
+      "name": "yellowCards",
+      "displayValue": "3"
+     },
+     {
+      "name": "redCards",
+      "displayValue": "1"
+     },
+     {
+      "name": "offsides",
+      "displayValue": "3"
+     },
+     {
+      "name": "wonCorners",
+      "displayValue": "7"
+     },
+     {
+      "name": "saves",
+      "displayValue": "5"
+     },
+     {
+      "name": "possessionPct",
+      "displayValue": "65.8"
+     },
+     {
+      "name": "totalShots",
+      "displayValue": "11"
+     },
+     {
+      "name": "shotsOnTarget",
+      "displayValue": "6"
+     },
+     {
+      "name": "shotPct",
+      "displayValue": "0.5"
+     },
+     {
+      "name": "penaltyKickGoals",
+      "displayValue": "0"
+     },
+     {
+      "name": "penaltyKickShots",
+      "displayValue": "0"
+     },
+     {
+      "name": "accuratePasses",
+      "displayValue": "383"
+     },
+     {
+      "name": "totalPasses",
+      "displayValue": "455"
+     },
+     {
+      "name": "passPct",
+      "displayValue": "0.8"
+     },
+     {
+      "name": "accurateCrosses",
+      "displayValue": "7"
+     },
+     {
+      "name": "totalCrosses",
+      "displayValue": "22"
+     },
+     {
+      "name": "crossPct",
+      "displayValue": "0.3"
+     },
+     {
+      "name": "totalLongBalls",
+      "displayValue": "37"
+     },
+     {
+      "name": "accurateLongBalls",
+      "displayValue": "17"
+     },
+     {
+      "name": "longballPct",
+      "displayValue": "0.5"
+     },
+     {
+      "name": "blockedShots",
+      "displayValue": "1"
+     },
+     {
+      "name": "effectiveTackles",
+      "displayValue": "14"
+     },
+     {
+      "name": "totalTackles",
+      "displayValue": "17"
+     },
+     {
+      "name": "tacklePct",
+      "displayValue": "0.8"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "8"
+     },
+     {
+      "name": "effectiveClearance",
+      "displayValue": "12"
+     },
+     {
+      "name": "totalClearance",
+      "displayValue": "12"
+     }
+    ]
+   },
+   {
+    "homeAway": "away",
+    "statistics": [
+     {
+      "name": "foulsCommitted",
+      "displayValue": "15"
+     },
+     {
+      "name": "yellowCards",
+      "displayValue": "1"
+     },
+     {
+      "name": "redCards",
+      "displayValue": "0"
+     },
+     {
+      "name": "offsides",
+      "displayValue": "0"
+     },
+     {
+      "name": "wonCorners",
+      "displayValue": "5"
+     },
+     {
+      "name": "saves",
+      "displayValue": "5"
+     },
+     {
+      "name": "possessionPct",
+      "displayValue": "34.2"
+     },
+     {
+      "name": "totalShots",
+      "displayValue": "15"
+     },
+     {
+      "name": "shotsOnTarget",
+      "displayValue": "8"
+     },
+     {
+      "name": "shotPct",
+      "displayValue": "0.5"
+     },
+     {
+      "name": "penaltyKickGoals",
+      "displayValue": "0"
+     },
+     {
+      "name": "penaltyKickShots",
+      "displayValue": "1"
+     },
+     {
+      "name": "accuratePasses",
+      "displayValue": "172"
+     },
+     {
+      "name": "totalPasses",
+      "displayValue": "236"
+     },
+     {
+      "name": "passPct",
+      "displayValue": "0.7"
+     },
+     {
+      "name": "accurateCrosses",
+      "displayValue": "5"
+     },
+     {
+      "name": "totalCrosses",
+      "displayValue": "12"
+     },
+     {
+      "name": "crossPct",
+      "displayValue": "0.4"
+     },
+     {
+      "name": "totalLongBalls",
+      "displayValue": "51"
+     },
+     {
+      "name": "accurateLongBalls",
+      "displayValue": "23"
+     },
+     {
+      "name": "longballPct",
+      "displayValue": "0.5"
+     },
+     {
+      "name": "blockedShots",
+      "displayValue": "4"
+     },
+     {
+      "name": "effectiveTackles",
+      "displayValue": "14"
+     },
+     {
+      "name": "totalTackles",
+      "displayValue": "22"
+     },
+     {
+      "name": "tacklePct",
+      "displayValue": "0.6"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "10"
+     },
+     {
+      "name": "effectiveClearance",
+      "displayValue": "16"
+     },
+     {
+      "name": "totalClearance",
+      "displayValue": "16"
+     }
+    ]
+   }
+  ]
+ }
 }

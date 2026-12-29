@@ -9,6 +9,9 @@ import {
   toZone,
   translateVar,
 } from '../server/providers/espn-normalizer.ts';
+import { FORMATIONS } from '../shared/formations.ts';
+import type { Lineup } from '../shared/types.ts';
+import { pitchRows } from '../client/src/lib/lineup.ts';
 import type { EspnScoreboard, EspnStandings, EspnSummary } from '../server/providers/espn-types.ts';
 import finishedJson from './fixtures/summary-finalizado.json' with { type: 'json' };
 import penaltiesJson from './fixtures/summary-penales.json' with { type: 'json' };
@@ -153,12 +156,108 @@ describe('partido finalizado', () => {
   });
 });
 
+describe('lugares en la cancha', () => {
+  const { lineups } = toMatchDetail(finished);
+  const names = (lineup: Lineup) => pitchRows(lineup).map((row) => row.map((player) => player.shortName));
+
+  it('extrae el lugar de cada titular y deja sin lugar a los suplentes', () => {
+    const { starters, substitutes } = lineups.away!;
+    expect(starters.map((player) => player.formationPlace).sort((a, b) => a! - b!)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    expect(starters.find((player) => player.name === 'Sergio Barreto')).toMatchObject({ formationPlace: 6, shortName: 'Barreto' });
+    expect(substitutes.every((player) => player.formationPlace === null)).toBe(true);
+    expect(substitutes.find((player) => player.name === 'Ian Josué Zavala Osorio')?.shortName).toBe('Zavala Osorio');
+  });
+
+  it('acomoda las filas de izquierda a derecha según la formación', () => {
+    // 4-2-3-1
+    expect(names(lineups.away!)).toEqual([
+      ['Moreno'],
+      ['Venegas', 'Barreto', 'Bauermann', 'Berlanga'],
+      ['Bautista', 'Rivera'],
+      ['Idrissi', 'Pizarro', 'Vallejo'],
+      ['Rondón'],
+    ]);
+    // 3-4-2-1
+    expect(names(lineups.home!)).toEqual([
+      ['Vargas'],
+      ['Purata', 'Capasso', 'Frias'],
+      ['Valenzuela', 'Rocha', 'Montiel', 'Hernandez'],
+      ['Esteves', 'Zenón'],
+      ['Monzón'],
+    ]);
+  });
+
+  it.each([
+    ['sin formación', (lineup: Lineup) => { lineup.formation = null; }],
+    ['con una formación desconocida', (lineup: Lineup) => { lineup.formation = '2-3-5'; }],
+    ['sin el lugar de un jugador', (lineup: Lineup) => { lineup.starters[4]!.formationPlace = null; }],
+    ['con un lugar repetido', (lineup: Lineup) => { lineup.starters[4]!.formationPlace = 9; }],
+  ])('agrupa por posición %s', (_, change) => {
+    const lineup = structuredClone(lineups.away!);
+    change(lineup);
+    const rows = pitchRows(lineup);
+    expect(rows.map((row) => new Set(row.map((player) => player.position)).size)).toEqual(rows.map(() => 1));
+    expect(rows.map((row) => row[0]!.position)).toEqual(['Portero', 'Defensa', 'Mediocampista', 'Delantero']);
+    expect(rows.flat()).toHaveLength(11);
+  });
+
+  it('nunca pone más de cinco en una fila ni pierde jugadores sin posición', () => {
+    const lineup = structuredClone(lineups.away!);
+    lineup.formation = null;
+    lineup.starters.forEach((player, index) => { player.position = index === 0 ? 'Portero' : null; });
+    expect(pitchRows(lineup).map((row) => row.length)).toEqual([1, 5, 5]);
+  });
+
+  it('cada formación conocida usa los lugares del 1 al 11 una sola vez', () => {
+    for (const [formation, rows] of Object.entries(FORMATIONS)) {
+      expect(rows.flat().toSorted((a, b) => a - b), formation).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+      expect(rows.slice(1).map((row) => row.length).join('-')).toBe(formation);
+    }
+  });
+});
+
+describe('estadísticas', () => {
+  it('traduce el boxscore y calcula la precisión de pases', () => {
+    const rows = toMatchDetail(finished).stats.map(({ label, home, away, percent }) => [label, home, away, percent]);
+    expect(rows).toEqual([
+      ['Posesión', 66, 34, true],
+      ['Remates', 11, 15, false],
+      ['Remates al arco', 6, 8, false],
+      ['Tiros de esquina', 7, 5, false],
+      ['Atajadas', 5, 5, false],
+      ['Pases', 455, 236, false],
+      ['Precisión de pases', 84, 73, true],
+      ['Faltas', 12, 15, false],
+      ['Posición adelantada', 3, 0, false],
+      ['Tarjetas amarillas', 3, 1, false],
+      ['Tarjetas rojas', 1, 0, false],
+    ]);
+  });
+
+  it('no resalta a nadie en faltas, posición adelantada ni tarjetas', () => {
+    const neutral = toMatchDetail(finished).stats.filter((row) => !row.moreIsBetter).map((row) => row.id);
+    expect(neutral).toEqual(['fouls', 'offsides', 'yellowCards', 'redCards']);
+  });
+
+  it('antes de comenzar no muestra nada, aunque ESPN mande números', () => {
+    expect(toMatchDetail(preview).stats).toEqual([]);
+    expect(toMatchDetail({ ...preview, boxscore: finished.boxscore! }).stats).toEqual([]);
+  });
+
+  it('omite las que falten en un equipo', () => {
+    const summary = structuredClone(finished);
+    summary.boxscore!.teams![1]!.statistics = [{ name: 'totalShots', displayValue: '15' }, { name: 'accuratePasses', displayValue: '172' }];
+    expect(toMatchDetail(summary).stats.map((row) => row.label)).toEqual(['Remates']);
+  });
+});
+
 describe('datos incompletos', () => {
   it('soporta respuestas casi vacías', () => {
-    const { match, events, lineups } = toMatchDetail({ header: { id: '1', competitions: [{ status: { type: { state: 'in' } } }] } });
+    const { match, events, lineups, stats } = toMatchDetail({ header: { id: '1', competitions: [{ status: { type: { state: 'in' } } }] } });
     expect(match).toMatchObject({ id: '1', status: 'live', minute: null, home: { team: { name: 'Por definir' } } });
     expect(events).toEqual([]);
     expect(lineups).toEqual({ home: null, away: null });
+    expect(stats).toEqual([]);
     expect(toStandings({}).rows).toEqual([]);
   });
 

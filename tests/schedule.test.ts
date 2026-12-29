@@ -5,6 +5,7 @@ import { EspnProvider, groupIntoRounds } from '../server/providers/espn.ts';
 import { type Fixture, inferRounds } from '../server/rounds.ts';
 import apertura from './fixtures/apertura-2026.json' with { type: 'json' };
 import scoreboard from './fixtures/scoreboard.json' with { type: 'json' };
+import summaryJson from './fixtures/summary-finalizado.json' with { type: 'json' };
 
 /** En este torneo los ids de ESPN van en bloques de 9 por jornada: sirven para comprobar. */
 const official = (id: string) => (Number(id) >= 401877046 ? 17 : Math.floor((401877045 - Number(id)) / 9) + 1);
@@ -39,6 +40,13 @@ describe('groupIntoRounds', () => {
 });
 
 describe('EspnProvider', () => {
+  it('conserva estadísticas y lugares en la cancha al guardar el detalle', async () => {
+    const provider = new EspnProvider(new TtlCache(), async (url) => (url.includes('/summary') ? summaryJson : { events: [] }));
+    const { stats, lineups } = (await provider.getMatch('401876907')).data;
+    expect(stats.map((row) => row.label)).toContain('Posesión');
+    expect(lineups.home?.starters.every((player) => player.formationPlace)).toBe(true);
+  });
+
   const now = Date.parse('2027-01-09T02:00:00Z');
 
   it('sigue mostrando los partidos del día aunque falle el calendario', async () => {

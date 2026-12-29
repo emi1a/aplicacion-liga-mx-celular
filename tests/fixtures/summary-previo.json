@@ -57,5 +57,51 @@
   {
    "homeAway": "away"
   }
- ]
+ ],
+ "boxscore": {
+  "teams": [
+   {
+    "homeAway": "home",
+    "statistics": [
+     {
+      "name": "goalDifference",
+      "displayValue": "-11"
+     },
+     {
+      "name": "totalGoals",
+      "displayValue": "16"
+     },
+     {
+      "name": "goalAssists",
+      "displayValue": "10"
+     },
+     {
+      "name": "goalsConceded",
+      "displayValue": "27"
+     }
+    ]
+   },
+   {
+    "homeAway": "away",
+    "statistics": [
+     {
+      "name": "goalDifference",
+      "displayValue": "-6"
+     },
+     {
+      "name": "totalGoals",
+      "displayValue": "20"
+     },
+     {
+      "name": "goalAssists",
+      "displayValue": "14"
+     },
+     {
+      "name": "goalsConceded",
+      "displayValue": "26"
+     }
+    ]
+   }
+  ]
+ }
 }

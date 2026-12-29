@@ -1,3 +1,4 @@
+import { FORMATIONS } from '../../shared/formations.ts';
 import type {
   Lineup,
   Match,
@@ -9,10 +10,12 @@ import type {
   Side,
   StandingRow,
   Team,
+  TeamStatRow,
 } from '../../shared/types.ts';
 import { NotFoundError } from '../http.ts';
 import { toRoundList, toToday } from '../schedule.ts';
-import { toTeam } from '../teams.ts';
+import { toStatRows } from '../stats.ts';
+import { shortName, toTeam } from '../teams.ts';
 import { withRunningScore } from './espn-normalizer.ts';
 import type { MatchProvider, Sourced } from './provider.ts';
 
@@ -126,29 +129,61 @@ export function demoEvents(clock: Clock): MatchEvent[] {
   );
 }
 
-const POSITIONS = [
-  'Portero',
-  'Defensa', 'Defensa', 'Defensa', 'Defensa',
-  'Mediocampista', 'Mediocampista', 'Mediocampista',
-  'Delantero', 'Delantero', 'Delantero',
-];
+/** Totales al minuto 94; las tarjetas y los goles salen de los eventos para que siempre cuadren. */
+const DEMO_STATS: Record<Side, Record<string, number>> = {
+  home: { saved: 4, offTarget: 7, corners: 7, fouls: 9, offsides: 2, passes: 486, accuracy: 0.86 },
+  away: { saved: 3, offTarget: 5, corners: 4, fouls: 14, offsides: 3, passes: 371, accuracy: 0.79 },
+};
 
-/** Los primeros once nombres son titulares; el resto, suplentes. */
-const SQUADS: Record<string, { coach: string; players: string[] }> = {
+export function demoStats(clock: Clock, events: MatchEvent[]): TeamStatRow[] {
+  // El segundo tiempo arranca en 45 después de un 45+2; sin el tope, las cifras bajarían.
+  const played = clock.half === 1 ? Math.min(clock.minute, 45) : clock.minute;
+  const progress = played / SECOND_HALF_END;
+  const possession = Math.round(57 + 4 * Math.sin(played / 8));
+  const teamStats = (side: Side): Record<string, number> => {
+    const rival = side === 'home' ? 'away' : 'home';
+    const soFar = (team: Side, key: string) => Math.floor((DEMO_STATS[team][key] ?? 0) * progress);
+    const count = (kind: MatchEvent['kind']) => events.filter((event) => event.kind === kind && event.side === side).length;
+    const goals = events.filter((event) => event.kind === 'goal' && event.side === side && event.detail !== 'Autogol').length;
+    const shotsOnTarget = goals + soFar(side, 'saved');
+    return {
+      possession: side === 'home' ? possession : 100 - possession,
+      shotsOnTarget,
+      shots: shotsOnTarget + soFar(side, 'offTarget'),
+      corners: soFar(side, 'corners'),
+      saves: soFar(rival, 'saved'),
+      passes: soFar(side, 'passes'),
+      accuratePasses: Math.round(soFar(side, 'passes') * (DEMO_STATS[side]['accuracy'] ?? 0)),
+      fouls: soFar(side, 'fouls') + count('yellow') + count('red'),
+      offsides: soFar(side, 'offsides'),
+      yellowCards: count('yellow'),
+      redCards: count('red'),
+    };
+  };
+  const stats = { home: teamStats('home'), away: teamStats('away') };
+  return toStatRows((side, { id }) => stats[side][id] ?? null);
+}
+
+/** Los primeros once nombres son titulares, de portería a ataque y de izquierda a derecha; el resto, suplentes. */
+const SQUADS: Record<string, { coach: string; formation: string; players: string[] }> = {
   'demo-vivo-home': {
     coach: 'Ernesto Villalba',
+    formation: '4-3-3',
     players: ['Gael Navarro', 'Luis Montoya', 'Andrés Quiroz', 'Felipe Duarte', 'Sergio Olvera', 'Óscar Lozano', 'Iván Cortés', 'Mateo Rosales', 'Daniel Robles', 'Bruno Cervantes', 'Adrián Solís', 'Jorge Peralta', 'Pablo Arce', 'Rodrigo Tello', 'Nicolás Ávila', 'César Mora'],
   },
   'demo-vivo-away': {
     coach: 'Gustavo Barrera',
-    players: ['Leonardo Fuentes', 'Marco Salgado', 'Héctor Zamora', 'Alan Bustos', 'Diego Lara', 'Hugo Medina', 'Tomás Rangel', 'Santiago Vera', 'Raúl Benítez', 'Kevin Osorio', 'Martín Aguayo', 'Rubén Castaño', 'Emilio Paredes', 'Joel Cárdenas', 'Víctor Luna', 'Ángel Espino'],
+    formation: '4-4-2',
+    players: ['Leonardo Fuentes', 'Marco Salgado', 'Héctor Zamora', 'Alan Bustos', 'Diego Lara', 'Hugo Medina', 'Tomás Rangel', 'Santiago Vera', 'Kevin Osorio', 'Raúl Benítez', 'Martín Aguayo', 'Rubén Castaño', 'Emilio Paredes', 'Joel Cárdenas', 'Víctor Luna', 'Ángel Espino'],
   },
   'demo-previo-home': {
     coach: 'Ricardo Montes',
+    formation: '4-2-3-1',
     players: ['Fabián Ortega', 'Julio Valdés', 'Samuel Ibarra', 'Cristian Rueda', 'Omar Delgado', 'Ismael Carrillo', 'Esteban Nava', 'Lucas Ferrer', 'Mauricio Pineda', 'Axel Guerrero', 'Tadeo Rincón', 'Noé Salcedo', 'Gerardo Lima', 'Abel Contreras', 'Saúl Treviño'],
   },
   'demo-previo-away': {
     coach: 'Armando Saldívar',
+    formation: '3-5-2',
     players: ['Joaquín Prado', 'Ramiro Cano', 'Elías Becerra', 'Franco Miranda', 'Alexis Roldán', 'Benjamín Soto', 'Uriel Campos', 'Jonás Escobar', 'Darío Llamas', 'Simón Arriaga', 'Matías Godoy', 'Alberto Puga', 'Rogelio Mena', 'Edgar Villa', 'Ciro Beltrán'],
   },
 };
@@ -156,17 +191,27 @@ const SQUADS: Record<string, { coach: string; players: string[] }> = {
 function lineup(matchId: string, side: Side, events: MatchEvent[]): Lineup | null {
   const squad = SQUADS[`${matchId}-${side}`];
   if (!squad) return null;
+  const rows = FORMATIONS[squad.formation] ?? [];
+  const places = rows.flat();
+  const positionOf = (place: number | undefined): string | null => {
+    const row = rows.findIndex((line) => place !== undefined && line.includes(place));
+    if (row === -1) return null;
+    if (row === 0) return 'Portero';
+    return row === 1 ? 'Defensa' : row === rows.length - 1 ? 'Delantero' : 'Mediocampista';
+  };
   const came = new Set(events.map((event) => event.playerIn));
   const left = new Set(events.map((event) => event.playerOut));
   const players = squad.players.map((name, index): Player => ({
     id: `${matchId}-${side}-${index}`,
     name,
+    shortName: shortName(name),
     number: String(index < 11 ? index + 1 : index + 2),
-    position: POSITIONS[index] ?? null,
+    position: positionOf(places[index]),
+    formationPlace: places[index] ?? null,
     cameOn: came.has(name),
     wentOff: left.has(name),
   }));
-  return { coach: squad.coach, formation: '4-3-3', starters: players.slice(0, 11), substitutes: players.slice(11) };
+  return { coach: squad.coach, formation: squad.formation, starters: players.slice(0, 11), substitutes: players.slice(11) };
 }
 
 function buildMatch(
@@ -287,6 +332,7 @@ export class DemoProvider implements MatchProvider {
       match,
       events,
       lineups: { home: lineup(id, 'home', events), away: lineup(id, 'away', events) },
+      stats: id === 'demo-vivo' ? demoStats(this.#clock, events) : [],
     };
     return this.#sourced(detail);
   }

@@ -6,6 +6,7 @@ import { EventList } from '../components/EventList.tsx';
 import { Freshness, LoadState } from '../components/Freshness.tsx';
 import { GoalAlert } from '../components/GoalAlert.tsx';
 import { Lineups } from '../components/Lineups.tsx';
+import { StatsList } from '../components/StatsList.tsx';
 import { StatusPill } from '../components/StatusPill.tsx';
 import { DemoContext, useLiveData, useNow } from '../lib/api.ts';
 import { hasScore } from '../lib/format.ts';
@@ -17,7 +18,7 @@ function ScoreTeam({ side }: { side: MatchSide }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col items-center gap-1 text-center">
       <Crest team={side.team} size={48} />
-      <span className="w-full text-lg leading-tight font-bold">{side.team.name}</span>
+      <span className="w-full text-[min(1.112rem,5.4vw)] leading-tight font-bold">{side.team.name}</span>
     </div>
   );
 }
@@ -30,7 +31,7 @@ function Scoreboard({ match, now }: { match: Match; now: number }) {
       <div className="mt-2 flex items-center gap-2">
         <ScoreTeam side={home} />
         <p className="shrink-0 text-score font-extrabold whitespace-nowrap tabular-nums">
-          {hasScore(match) ? `${home.score} – ${away.score}` : <span className="text-xl">contra</span>}
+          {hasScore(match) ? `${home.score} – ${away.score}` : <span className="text-base">contra</span>}
         </p>
         <ScoreTeam side={away} />
       </div>
@@ -78,7 +79,7 @@ function VibrationSwitch({ enabled, onChange }: { enabled: boolean; onChange: (e
   );
 }
 
-type View = 'eventos' | 'alineaciones';
+type View = 'eventos' | 'alineaciones' | 'estadisticas';
 
 export function MatchScreen({ id, backTo }: { id: string; backTo: string }) {
   const live = useLiveData<MatchDetail>(`/api/matches/${encodeURIComponent(id)}`);
@@ -97,7 +98,7 @@ export function MatchScreen({ id, backTo }: { id: string; backTo: string }) {
       type="button"
       aria-pressed={view === value}
       onClick={() => setChosen(value)}
-      className={`min-h-14 flex-auto rounded-xl border-2 border-action px-2 font-bold whitespace-nowrap ${
+      className={`min-h-14 flex-auto rounded-xl border-2 border-action px-1 text-[min(1rem,4.5vw)] font-bold whitespace-nowrap ${
         view === value ? 'bg-action text-on-action' : 'bg-card text-accent'
       }`}
     >
@@ -119,6 +120,17 @@ export function MatchScreen({ id, backTo }: { id: string; backTo: string }) {
           <div className="mt-4 space-y-4">
             <Freshness live={live} />
             <MatchFacts match={detail.match} />
+            <div className="flex gap-1.5">
+              {tab('eventos', 'Qué pasó')}
+              {tab('alineaciones', 'Alineaciones')}
+              {tab('estadisticas', 'Estadísticas')}
+            </div>
+            {view === 'eventos' && <EventList detail={detail} />}
+            {view === 'alineaciones' && <Lineups detail={detail} />}
+            {view === 'estadisticas' && <StatsList detail={detail} />}
+            {canVibrate() && detail.match.status !== 'finished' && (
+              <VibrationSwitch enabled={vibrates} onChange={(enabled) => setVibration(enabled ? null : '0')} />
+            )}
             <button
               type="button"
               onClick={() => void share(shareText(detail.match, Date.now(), isDemo))}
@@ -127,14 +139,6 @@ export function MatchScreen({ id, backTo }: { id: string; backTo: string }) {
               <Share2 aria-hidden size={26} className="shrink-0" />
               {hasScore(detail.match) ? 'Compartir marcador' : 'Compartir partido'}
             </button>
-            <div className="flex gap-3">
-              {tab('eventos', 'Qué pasó')}
-              {tab('alineaciones', 'Alineaciones')}
-            </div>
-            {view === 'eventos' ? <EventList detail={detail} /> : <Lineups detail={detail} />}
-            {canVibrate() && detail.match.status !== 'finished' && (
-              <VibrationSwitch enabled={vibrates} onChange={(enabled) => setVibration(enabled ? null : '0')} />
-            )}
           </div>
         </>
       )}

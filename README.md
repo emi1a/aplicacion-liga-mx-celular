@@ -2,7 +2,7 @@
 
 # Liga MX en tu celular
 
-Aplicación web instalable (PWA) para seguir la Liga MX con letra grande, botones grandes y todo en español: partidos en vivo, goles, cambios, tarjetas, alineaciones, jornadas y tabla general. Sin registro y sin claves.
+Aplicación web instalable (PWA) para seguir la Liga MX con letra grande, botones grandes y todo en español: partidos en vivo, goles, cambios, tarjetas, alineaciones, estadísticas, jornadas y tabla general. Sin registro y sin claves.
 
 ## Correrla en la computadora
 
@@ -41,7 +41,9 @@ Con la dirección `http://` de tu Wi-Fi se crea un acceso directo, pero los nave
 - **Modo oscuro:** botón de luna o sol en la cabecera. Mientras nadie lo toque, sigue la preferencia del teléfono.
 - **Mi equipo:** su partido va hasta arriba en *Hoy* mientras no termine, y la *Tabla* empieza con su lugar, puntos y zona.
 - **Aviso de gol:** aparece 12 segundos si el marcador sube mientras se ve el partido. La vibración se apaga al final de esa pantalla; en iPhone no existe porque Safari no la permite.
-- **Compartir marcador:** abre el menú de compartir del teléfono, que los navegadores solo ofrecen con HTTPS. Con `http://` abre WhatsApp directamente.
+- **Alineaciones en la cancha:** los 22 titulares en su posición; al tocar a uno se ve su nombre completo y lo que hizo.
+- **Estadísticas:** en verde, quien va arriba en cada dato. En faltas, posición adelantada y tarjetas no se marca a nadie.
+- **Compartir marcador:** botón hasta abajo del partido; abre el menú de compartir del teléfono, que los navegadores solo ofrecen con HTTPS. Con `http://` abre WhatsApp directamente.
 
 Las preferencias se guardan en el teléfono. Los colores de ambos modos están en `client/src/index.css`.
 
@@ -77,4 +79,6 @@ Si la fuente falla, se muestra el último dato conocido con un aviso.
   - La tabla está en `/apis/v2/…/standings`; la ruta `/apis/site/v2/…/standings` responde 404.
   - No informa el número de jornada. `server/rounds.ts` lo deduce del calendario; en el Apertura 2026 acierta los 153 partidos.
   - No informa al Director Técnico.
+  - El `formationPlace` de cada titular (1 a 11) no va en orden por filas y cambia según la formación. `shared/formations.ts` tiene la tabla; si llega una formación que no está ahí, los titulares se agrupan por su posición.
+  - Antes de comenzar, `boxscore` trae números del torneo y no del partido, así que se ignora.
 - **API-Football**, opcional. Con `API_FOOTBALL_KEY` en `.env` entra como respaldo si ESPN falla; con `MATCH_PROVIDER=api-football` pasa a ser la principal. Revisa la cuota de tu plan: consultar cada 20 s gasta muchas peticiones.

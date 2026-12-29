@@ -202,6 +202,6 @@ export class EspnProvider implements MatchProvider {
 }
 
 /** El detalle completo pesa cientos de KB; se guarda solo lo que se usa. */
-function slim({ header, gameInfo, rosters, keyEvents, commentary, shootout }: EspnSummary): EspnSummary {
-  return { header, gameInfo, rosters, keyEvents, commentary, shootout };
+function slim({ header, gameInfo, rosters, boxscore, keyEvents, commentary, shootout }: EspnSummary): EspnSummary {
+  return { header, gameInfo, rosters, boxscore, keyEvents, commentary, shootout };
 }

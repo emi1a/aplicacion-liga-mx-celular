@@ -75,8 +75,12 @@ export interface MatchEvent {
 export interface Player {
   id: string;
   name: string;
+  /** Apellido, para donde no cabe el nombre completo. */
+  shortName: string;
   number: string | null;
   position: string | null;
+  /** Lugar del titular dentro de la formación (1 a 11), según `FORMATIONS`. */
+  formationPlace?: number | null;
   cameOn: boolean;
   wentOff: boolean;
 }
@@ -88,11 +92,23 @@ export interface Lineup {
   substitutes: Player[];
 }
 
+export interface TeamStatRow {
+  id: string;
+  label: string;
+  home: number;
+  away: number;
+  percent: boolean;
+  /** true si conviene tener más; en faltas, fueras de lugar y tarjetas no se resalta a nadie. */
+  moreIsBetter: boolean;
+}
+
 export interface MatchDetail {
   match: Match;
   /** En orden cronológico. */
   events: MatchEvent[];
   lineups: { home: Lineup | null; away: Lineup | null };
+  /** Vacío si el partido no ha comenzado o la fuente no las publica. */
+  stats: TeamStatRow[];
 }
 
 export interface RoundSummary {
