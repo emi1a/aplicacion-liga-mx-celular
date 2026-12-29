@@ -1,7 +1,7 @@
-import { Goal } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { Match, Side } from '../../../shared/types.ts';
 import { scoreChange, vibrate } from '../lib/goals.ts';
+import { ScoreTiles } from './ScoreTiles.tsx';
 
 const VISIBLE_MS = 12_000;
 
@@ -30,21 +30,24 @@ export function GoalAlert({ match, vibrates }: { match: Match; vibrates: boolean
   return (
     <div role="alert" className="fixed inset-x-0 top-0 z-30">
       {goal && (
-        <div className="animate-goal border-b-4 border-on-live bg-live pt-[env(safe-area-inset-top)] text-on-live shadow-lg [--color-focus:var(--color-on-live)]">
+        <div className="animate-goal rounded-b-2xl bg-live pt-[env(safe-area-inset-top)] text-on-live shadow-lg [--color-focus:var(--color-on-live)]">
           <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-4">
-            <Goal aria-hidden size={36} className="shrink-0" />
             <div className="mr-auto min-w-0">
-              <p className="text-2xl leading-tight font-extrabold">
+              <p className="font-display text-3xl leading-none font-bold text-balance">
                 ¡GOL de {goal.sides.map((side) => match[side].team.name).join(' y ')}!
               </p>
-              <p className="mt-1 text-lg leading-tight font-bold">
-                {home.team.name} {home.score} – {away.score} {away.team.name}
-              </p>
+              {home.score !== null && away.score !== null && (
+                <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 leading-tight font-bold">
+                  {home.team.name}{' '}
+                  <ScoreTiles home={home.score} away={away.score} className="text-3xl text-white [--color-tile:#052e16]" />{' '}
+                  {away.team.name}
+                </p>
+              )}
             </div>
             <button
               type="button"
               onClick={() => setGoal(null)}
-              className="min-h-14 shrink-0 rounded-xl border-2 border-on-live px-3 font-bold"
+              className="min-h-14 shrink-0 rounded-xl border border-on-live px-3 font-bold"
             >
               Cerrar
             </button>

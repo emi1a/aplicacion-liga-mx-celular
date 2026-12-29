@@ -18,15 +18,11 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
         onClose();
       }}
       onClick={(event) => event.target === event.currentTarget && onClose()}
-      className="m-auto max-h-[88dvh] w-[calc(100%-24px)] max-w-xl overflow-y-auto rounded-2xl border-2 border-line bg-card text-ink"
+      className="m-auto max-h-[92dvh] w-[calc(100%-24px)] max-w-xl animate-dialog overflow-y-auto overscroll-contain rounded-2xl border border-line bg-card text-ink shadow-2xl"
     >
-      <div className="sticky top-0 z-10 flex items-center gap-3 border-b-2 border-divider bg-card px-4 py-3">
-        <h2 className="mr-auto text-xl leading-tight font-extrabold">{title}</h2>
-        <button
-          type="button"
-          onClick={onClose}
-          className="flex min-h-12 items-center gap-1 rounded-xl border-2 border-line-strong px-3 font-bold"
-        >
+      <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-line bg-card py-2.5 pr-3 pl-4">
+        <h2 className="mr-auto text-2xl leading-tight font-bold">{title}</h2>
+        <button type="button" onClick={onClose} className="btn shrink-0 gap-1 px-3">
           <X aria-hidden size={22} /> Cerrar
         </button>
       </div>

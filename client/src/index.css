@@ -1,40 +1,68 @@
 @import 'tailwindcss';
 
+/* Las letras van en la app (client/public/fonts) para que no dependan de otro servidor. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('/fonts/atkinson-hyperlegible-next.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/barlow-condensed-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* La letra usa rem y crece con "Aa+"; los espacios van en px para que no empujen el contenido. */
 @theme {
   --spacing: 4px;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Atkinson Hyperlegible se diseñó para baja visión: 1, l, I, 0 y O no se confunden. */
+  --font-sans: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Letra de marcador: títulos, goles, minutos y puntos. */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
   --text-base: 1rem;
   --text-lg: 1.112rem;
   --text-xl: 1.25rem;
-  --text-2xl: 1.45rem;
-  --text-score: 2.25rem;
+  --text-2xl: 1.6rem;
+  --text-3xl: 2.1rem;
+  --text-3xl--line-height: 1.05;
+  --text-score: 2.9rem;
   --text-score--line-height: 1;
-  --animate-live: live 1.6s ease-in-out infinite;
-  --animate-goal: goal 0.35s ease-out;
+  /* Movimiento calmado: breve y solo de opacidad o unos cuantos píxeles. */
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: var(--ease-out);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-live: live 1.8s ease-in-out infinite;
+  --animate-goal: goal 0.24s var(--ease-out);
+  --animate-screen: appear 0.16s ease-out;
+  --animate-panel: rise 0.18s var(--ease-out);
+  --animate-dialog: grow 0.2s var(--ease-out);
+  --animate-score: score 0.28s var(--ease-out);
+  --animate-breathe: breathe 1.8s ease-in-out infinite;
+  /* Llega un poco tarde: si los datos cargan rápido, el esqueleto ni se alcanza a ver. */
+  --animate-loading: appear 0.2s ease-out 0.15s both;
 
   /* Colores por función. El modo oscuro cambia estos valores, no las clases de cada componente. */
   --color-page: #f8fafc;
   --color-card: #ffffff;
-  --color-soft: #e2e8f0;
+  --color-soft: #f1f5f9;
   --color-ink: #0f172a;
   --color-muted: #334155;
-  --color-line: #cbd5e1;
-  --color-line-strong: #94a3b8;
-  --color-divider: #e2e8f0;
-  --color-header: #0f172a;
-  --color-header-line: #0f172a;
-  --color-badge: #0f172a;
-  --color-strong: #0f172a;
-  --color-on-strong: #ffffff;
-  --color-action: #1d4ed8;
-  --color-action-active: #1e3a8a;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+  --color-skeleton: #e2e8f0;
+  --color-badge: #334155;
+  --color-action: #14532d;
+  --color-action-active: #0b3b20;
   --color-on-action: #ffffff;
-  --color-accent: #1e3a8a;
-  --color-info: #eff6ff;
-  --color-info-active: #bfdbfe;
-  --color-upcoming: #dbeafe;
-  --color-on-upcoming: #1e3a8a;
+  --color-accent: #166534;
+  --color-info: #e8f5ec;
+  --color-upcoming: #e2e8f0;
+  --color-on-upcoming: #0f172a;
+  --color-caution: #fef3c7;
+  --color-on-caution: #451a03;
   --color-live: #15803d;
   --color-on-live: #ffffff;
   --color-good: #15803d;
@@ -44,14 +72,26 @@
   --color-bad-soft: #fee2e2;
   --color-on-bad-soft: #450a0a;
   --color-review: #6d28d9;
-  --color-star: #92400e;
+  --color-star: #854d0e;
+  --color-gold: #bf8700;
   --color-warn: #fffbeb;
-  --color-zone-liguilla: #f0fdf4;
-  --color-zone-play-in: #fffbeb;
+  --color-zone-liguilla: #15803d;
+  --color-zone-play-in: #b45309;
   --color-crest: transparent;
   --color-focus: #1d4ed8;
+  /* Local azul y visitante naranja: se distinguen también con daltonismo. */
+  --color-home: #1d4ed8;
+  --color-away: #c2410c;
+  /* Playeras en la cancha, iguales en ambos modos: el número blanco siempre se lee. */
+  --color-shirt-home: #1d4ed8;
+  --color-shirt-away: #c2410c;
+  /* Tablero: cabecera y marcador. */
+  --color-shell: #123d29;
+  --color-tile: #0a281a;
   --color-pitch: #2f7d4a;
-  --color-pitch-line: rgb(255 255 255 / 0.55);
+  --color-pitch-stripe: #2a7143;
+  --color-pitch-edge: #1b5230;
+  --color-pitch-line: rgb(255 255 255 / 0.5);
   --color-pitch-label: rgb(2 6 23 / 0.78);
 
   @keyframes live {
@@ -65,6 +105,39 @@
       transform: translateY(-100%);
     }
   }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @keyframes grow {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+
+  @keyframes score {
+    from {
+      opacity: 0;
+      transform: translateY(-45%);
+    }
+  }
+
+  @keyframes breathe {
+    50% {
+      opacity: 0.5;
+    }
+  }
 }
 
 html {
@@ -73,44 +146,130 @@ html {
 
 html[data-theme='oscuro'] {
   color-scheme: dark;
-  --color-page: #0f172a;
-  --color-card: #1e293b;
-  --color-soft: #334155;
-  --color-ink: #f8fafc;
-  --color-muted: #cbd5e1;
-  --color-line: #475569;
-  --color-line-strong: #94a3b8;
-  --color-divider: #475569;
-  --color-header: #020617;
-  --color-header-line: #475569;
-  --color-badge: #475569;
-  --color-strong: #f8fafc;
-  --color-on-strong: #0f172a;
-  --color-action: #93c5fd;
-  --color-action-active: #bfdbfe;
-  --color-on-action: #0f172a;
-  --color-accent: #bfdbfe;
-  --color-info: #1e3a5f;
-  --color-info-active: #1e40af;
-  --color-upcoming: #1e3a8a;
-  --color-on-upcoming: #dbeafe;
+  --color-page: #111215;
+  --color-card: #1c1d22;
+  --color-soft: #262830;
+  --color-ink: #f4f4f5;
+  --color-muted: #d4d4d8;
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-line-strong: rgb(255 255 255 / 0.22);
+  --color-skeleton: #33353f;
+  --color-badge: #3f424d;
+  --color-action: #a7e3bd;
+  --color-action-active: #c9f0d6;
+  --color-on-action: #0b1f14;
+  --color-accent: #a7e3bd;
+  --color-info: #1d2e25;
+  --color-upcoming: #363943;
+  --color-on-upcoming: #f4f4f5;
+  --color-caution: #453209;
+  --color-on-caution: #fef3c7;
   --color-live: #4ade80;
   --color-on-live: #052e16;
   --color-good: #4ade80;
-  --color-good-soft: #14532d;
-  --color-on-good-soft: #f0fdf4;
+  --color-good-soft: #163524;
+  --color-on-good-soft: #ecfdf5;
   --color-bad: #fca5a5;
-  --color-bad-soft: #7f1d1d;
+  --color-bad-soft: #451c1f;
   --color-on-bad-soft: #fef2f2;
   --color-review: #c4b5fd;
   --color-star: #fcd34d;
-  --color-warn: #422f0f;
-  --color-zone-liguilla: #163d33;
-  --color-zone-play-in: #45351c;
-  --color-crest: #e2e8f0;
+  --color-gold: #fbbf24;
+  --color-warn: #33280f;
+  --color-shell: #14301f;
+  --color-tile: #09190f;
+  --color-crest: #e4e4e7;
   --color-focus: #93c5fd;
-  --color-pitch: #1d5a37;
-  --color-pitch-line: rgb(255 255 255 / 0.4);
+  --color-home: #60a5fa;
+  --color-away: #fb923c;
+  --color-pitch: #1f5c39;
+  --color-pitch-stripe: #1b5233;
+  --color-pitch-edge: #143b25;
+  --color-pitch-line: rgb(255 255 255 / 0.38);
+}
+
+/* Superficie básica. La sombra se reserva para lo que de verdad flota (diálogos y marcador fijo). */
+@utility card {
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background-color: var(--color-card);
+}
+
+/*
+ * Tablero de estadio. Cambia los colores por función de todo lo que lleva dentro,
+ * así los mismos botones, escudos y etiquetas funcionan sobre verde oscuro.
+ */
+@utility shell {
+  --color-card: rgb(255 255 255 / 0.1);
+  --color-soft: rgb(255 255 255 / 0.2);
+  --color-ink: #ffffff;
+  --color-muted: #d3e5d9;
+  --color-accent: #ffffff;
+  --color-line-strong: rgb(255 255 255 / 0.32);
+  --color-upcoming: rgb(255 255 255 / 0.16);
+  --color-on-upcoming: #ffffff;
+  --color-live: #4ade80;
+  --color-on-live: #052e16;
+  --color-gold: #fbbf24;
+  --color-crest: #ffffff;
+  --color-focus: #ffffff;
+  background-color: var(--color-shell);
+  color: var(--color-ink);
+}
+
+/* Botón secundario: se ve como botón sin gritar. El principal es bg-action. */
+@utility btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 10px;
+  background-color: var(--color-card);
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.25;
+
+  &:active {
+    background-color: var(--color-soft);
+    scale: 0.97;
+  }
+
+  &:disabled {
+    background-color: transparent;
+    scale: none;
+    color: var(--color-muted);
+    cursor: default;
+  }
+}
+
+@layer base {
+  a,
+  button,
+  label {
+    transition: 160ms var(--ease-out);
+    transition-property: color, background-color, border-color, scale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Dejar el dedo puesto un momento no debe seleccionar el texto del botón. */
+  button,
+  nav a {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-action);
+    color: var(--color-on-action);
+  }
 }
 
 html {
@@ -140,12 +299,18 @@ button {
   outline-offset: 2px;
 }
 
+/* Recibe el foco solo para el lector de voz: no es algo que se toque. */
+main:focus-visible {
+  outline: none;
+}
+
 dialog::backdrop {
-  background: rgb(15 23 42 / 0.65);
+  background: rgb(17 18 21 / 0.55);
+  animation: var(--animate-screen);
 }
 
 html[data-theme='oscuro'] dialog::backdrop {
-  background: rgb(2 6 23 / 0.8);
+  background: rgb(0 0 0 / 0.7);
 }
 
 body:has(dialog[open]) {
@@ -155,7 +320,8 @@ body:has(dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
-  ::after {
+  ::after,
+  ::backdrop {
     animation: none !important;
     transition: none !important;
   }

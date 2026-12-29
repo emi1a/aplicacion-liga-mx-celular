@@ -1,4 +1,4 @@
-import type { Match } from '../../../shared/types.ts';
+import type { Match, Side } from '../../../shared/types.ts';
 
 const MINUTE = 60_000;
 const DAY = 86_400_000;
@@ -37,6 +37,9 @@ export function formatDay(ms: number, now: number): string {
   if (days === -1) return 'Ayer';
   return formatFullDay(ms);
 }
+
+/** "Estadio Akron" → "Akron": el ícono o el texto de al lado ya dicen que es un estadio. */
+export const venueName = (venue: string): string => venue.replace(/^Estadio /, '');
 
 export function isLive(match: Match): boolean {
   return match.status === 'live' || match.status === 'halftime';
@@ -78,6 +81,35 @@ export function matchStatus(match: Match, now: number): { text: string; tone: St
       return { text, tone: 'upcoming' };
     }
   }
+}
+
+/** "4:30" y "PM" por separado, para mostrar la hora en grande. */
+export function splitTime(ms: number): { time: string; period: string } {
+  const [time = '', period = ''] = formatTime(ms).split(' ');
+  return { time, period };
+}
+
+/**
+ * Estado para la tarjeta, donde la hora ya va en grande a un lado. Si el título
+ * de la lista ya dice el día tampoco se repite; null si no queda nada que decir.
+ */
+export function cardStatus(match: Match, now: number, dayShown: boolean): { text: string; tone: StatusTone } | null {
+  if (match.status !== 'scheduled') return matchStatus(match, now);
+  const kickoff = Date.parse(match.kickoff);
+  const wait = kickoff - now;
+  const tone = 'upcoming';
+  if (!match.timeConfirmed) return dayShown ? { text: 'Hora por confirmar', tone } : matchStatus(match, now);
+  if (wait <= 0) return { text: 'Está por comenzar', tone };
+  if (wait < SOON) return { text: `En ${formatWait(wait)}`, tone };
+  return dayShown ? null : { text: formatDay(kickoff, now), tone };
+}
+
+/** El equipo que perdió, para bajarle el tono en la lista. null si empataron o no ha terminado. */
+export function loser(match: Match): Side | null {
+  if (match.status !== 'finished' || !hasScore(match)) return null;
+  const points = (side: Side) => (match[side].score ?? 0) + (match[side].penalties ?? 0) / 100;
+  const difference = points('home') - points('away');
+  return difference === 0 ? null : difference > 0 ? 'away' : 'home';
 }
 
 export function formatAge(ms: number): string {

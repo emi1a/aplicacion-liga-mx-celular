@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Match } from '../shared/types.ts';
-import { formatAge, formatDay, groupForToday, matchStatus, sortForToday } from '../client/src/lib/format.ts';
+import { cardStatus, formatAge, formatDay, groupForToday, loser, matchStatus, sortForToday, splitTime } from '../client/src/lib/format.ts';
 import { scoreChange } from '../client/src/lib/goals.ts';
 import { parseRoute } from '../client/src/lib/route.ts';
 import { shareText, whatsAppUrl } from '../client/src/lib/share.ts';
@@ -96,11 +96,34 @@ describe('grupos de hoy', () => {
   });
 });
 
+describe('estado en la tarjeta', () => {
+  it.each([
+    ['la hora va aparte, solo queda el día', match({}), false, 'Hoy'],
+    ['el título ya dice el día', match({}), true, null],
+    ['falta poco', match({ kickoff: at(12, 35) }), true, 'En 35 min'],
+    ['ya es hora', match({ kickoff: at(12, 0) }), true, 'Está por comenzar'],
+    ['sin hora confirmada', match({ timeConfirmed: false }), true, 'Hora por confirmar'],
+    ['en vivo', match({ status: 'live', minute: '64' }), true, "En vivo • Min 64'"],
+  ])('%s', (_, value, dayShown, expected) => expect(cardStatus(value, now, dayShown)?.text ?? null).toBe(expected));
+
+  it('separa la hora de AM o PM', () => {
+    expect(splitTime(Date.parse(at(16, 5)))).toEqual({ time: '4:05', period: 'PM' });
+  });
+});
+
 /** Partido con marcador. */
 function scored(home: number | null, away: number | null, overrides: Partial<Match> = {}): Match {
   const base = match({ status: 'live', minute: '74', ...overrides }, 'América', 'Chivas');
   return { ...base, home: { ...base.home, score: home }, away: { ...base.away, score: away } };
 }
+
+it('sabe quién perdió, también por penales', () => {
+  const tied = scored(1, 1, { status: 'finished' });
+  expect(loser(scored(2, 1, { status: 'finished' }))).toBe('away');
+  expect(loser(tied)).toBeNull();
+  expect(loser({ ...tied, home: { ...tied.home, penalties: 3 }, away: { ...tied.away, penalties: 4 } })).toBe('home');
+  expect(loser(scored(2, 1))).toBeNull();
+});
 
 describe('aviso de gol', () => {
   it.each([

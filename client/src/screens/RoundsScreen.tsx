@@ -3,11 +3,11 @@ import { useContext, useState } from 'react';
 import type { Round, RoundList } from '../../../shared/types.ts';
 import { Freshness, LoadState } from '../components/Freshness.tsx';
 import { MatchCard } from '../components/MatchCard.tsx';
+import { MatchCardsSkeleton } from '../components/Skeleton.tsx';
 import { DemoContext, useLiveData, useNow } from '../lib/api.ts';
 import { formatDay, sortForToday } from '../lib/format.ts';
 
-const STEP =
-  'flex min-h-14 items-center justify-center gap-1 rounded-xl bg-action px-3 text-lg font-bold text-on-action disabled:bg-soft disabled:text-muted';
+const STEP = 'btn min-h-14 gap-1 px-2 text-lg enabled:text-accent';
 
 // Al volver del detalle de un partido se conserva la jornada que se estaba viendo.
 let remembered: { demo: boolean; id: string } | null = null;
@@ -30,15 +30,23 @@ export function RoundsScreen({ favorite }: { favorite: string | null }) {
     setChosen(id);
   };
 
-  if (!list.data) return <LoadState live={list} />;
+  if (!list.data) {
+    const skeleton = (
+      <div className="space-y-4">
+        <p className="flex min-h-30 items-center font-display text-3xl font-bold text-muted">Cargando jornadas…</p>
+        <MatchCardsSkeleton />
+      </div>
+    );
+    return <LoadState live={list} skeleton={skeleton} />;
+  }
   if (!selected) return <p className="py-8 text-center text-lg font-bold">Todavía no se publican las jornadas.</p>;
 
   const days = Map.groupBy(live.data?.matches ?? [], (match) => new Date(match.kickoff).toDateString());
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border-2 border-line bg-card p-4">
-        <div aria-live="polite" className="mb-3 text-center">
-          <h1 className="text-2xl leading-tight font-extrabold">{selected.label}</h1>
+      <div>
+        <div aria-live="polite" className="mb-3">
+          <h1 className="text-3xl font-bold">{selected.label}</h1>
           <p className="text-muted">{selected.tournament}</p>
         </div>
         <div className="grid grid-cols-2 gap-3">
@@ -58,7 +66,7 @@ export function RoundsScreen({ favorite }: { favorite: string | null }) {
           <button
             type="button"
             onClick={() => go(list.data?.currentId ?? undefined)}
-            className="mt-3 min-h-13 w-full rounded-xl border-2 border-action font-bold text-accent"
+            className="mt-2 min-h-13 w-full rounded-xl font-bold text-accent active:bg-soft"
           >
             Ir a la jornada actual
           </button>
@@ -66,12 +74,12 @@ export function RoundsScreen({ favorite }: { favorite: string | null }) {
       </div>
 
       <Freshness live={live} />
-      {!live.data && <LoadState live={live} />}
+      {!live.data && <LoadState live={live} skeleton={<MatchCardsSkeleton />} />}
       {[...days].map(([day, matches]) => (
-        <section key={day} className="space-y-4">
-          <h2 className="pt-2 text-xl font-extrabold">{formatDay(Date.parse(matches[0]!.kickoff), now)}</h2>
+        <section key={day} className="space-y-3">
+          <h2 className="pt-2 text-2xl font-bold">{formatDay(Date.parse(matches[0]!.kickoff), now)}</h2>
           {sortForToday(matches, favorite).map((match) => (
-            <MatchCard key={match.id} match={match} favorite={favorite} now={now} />
+            <MatchCard key={match.id} match={match} favorite={favorite} now={now} dayShown />
           ))}
         </section>
       ))}

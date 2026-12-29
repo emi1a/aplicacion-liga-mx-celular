@@ -10,7 +10,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+      includeAssets: ['icon.svg', 'apple-touch-icon.png', 'fonts/*.woff2'],
       manifest: {
         id: '/',
         name: 'Liga MX en tu celular',
@@ -21,7 +21,7 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#0f172a',
+        theme_color: '#123d29',
         background_color: '#f8fafc',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },

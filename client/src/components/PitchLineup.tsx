@@ -13,8 +13,8 @@ const zigzag = (row: Player[]): Player[][] =>
   row.length === 5 ? [row.filter((_, index) => index % 2 === 0), row.filter((_, index) => index % 2 === 1)] : [row];
 
 function shirtColor(player: Player, side: Side): string {
-  if (player.position === 'Portero') return 'border-slate-950 bg-orange-400 text-slate-950';
-  return side === 'home' ? 'border-white bg-blue-700 text-white' : 'border-slate-950 bg-white text-slate-950';
+  if (player.position === 'Portero') return 'border-white bg-slate-950 text-white';
+  return side === 'home' ? 'border-white bg-shirt-home text-white' : 'border-white bg-shirt-away text-white';
 }
 
 const Card = ({ color }: { color: string }) => (
@@ -58,14 +58,14 @@ function Token({ player, side, facts, onSelect }: {
       className="flex w-full flex-col items-center"
     >
       <span
-        className={`relative flex size-11.5 items-center justify-center rounded-full border-2 text-[1.2rem] leading-none font-extrabold tabular-nums shadow-md ${shirtColor(player, side)}`}
+        className={`relative flex size-11.5 items-center justify-center rounded-full border-2 font-display text-[1.45rem] leading-none font-bold tabular-nums ${shirtColor(player, side)}`}
       >
         {player.number ?? '–'}
         <Badges player={player} facts={facts} />
       </span>
       <span className="@container mt-0.5 flex w-full justify-center">
         <span
-          style={{ fontSize: `min(0.84rem, calc((100cqi - 8px) / ${longestWordWidth(player.shortName).toFixed(2)}))` }}
+          style={{ fontSize: `min(1rem, calc((100cqi - 8px) / ${longestWordWidth(player.shortName).toFixed(2)}))` }}
           className="rounded-md bg-pitch-label px-1 py-0.5 text-center leading-[1.1] font-semibold text-white"
         >
           {player.shortName}
@@ -79,13 +79,14 @@ function TeamStrip({ detail, side }: { detail: MatchDetail; side: Side }) {
   const { team } = detail.match[side];
   const formation = detail.lineups[side]?.formation;
   return (
-    <div className="flex items-center gap-2.5 bg-slate-950 px-4 py-2.5 text-white">
+    <div className="flex items-center gap-2.5 bg-pitch-edge px-3.5 py-2.5 text-white">
       <Crest team={team} size={34} />
-      <h3 className="mr-auto min-w-0 text-lg leading-tight font-extrabold">
+      <h3 className="mr-auto min-w-0 text-lg leading-tight font-bold">
         {team.name} <span className="text-base font-normal whitespace-nowrap">({side === 'home' ? 'Local' : 'Visitante'})</span>
       </h3>
+      <span aria-hidden className={`size-5 shrink-0 rounded-full border-2 border-white ${side === 'home' ? 'bg-shirt-home' : 'bg-shirt-away'}`} />
       {formation && (
-        <span aria-label={`Formación ${formation}`} className="shrink-0 rounded-full bg-white px-3 py-0.5 font-extrabold whitespace-nowrap text-slate-950">
+        <span aria-label={`Formación ${formation}`} className="shrink-0 font-display text-2xl font-bold whitespace-nowrap">
           {formation}
         </span>
       )}
@@ -149,7 +150,7 @@ function PlayerDialog({ player, side, detail, onClose }: { player: Player; side:
   return (
     <Dialog title={player.name} onClose={onClose}>
       <div className="flex items-center gap-4">
-        <span className={`flex size-18 shrink-0 items-center justify-center rounded-full border-3 text-2xl font-extrabold tabular-nums ${shirtColor(player, side)}`}>
+        <span className={`flex size-18 shrink-0 items-center justify-center rounded-full border-3 font-display text-4xl font-bold tabular-nums ${shirtColor(player, side)}`}>
           {player.number ?? '–'}
         </span>
         <div className="min-w-0 text-lg leading-snug">
@@ -158,7 +159,9 @@ function PlayerDialog({ player, side, detail, onClose }: { player: Player; side:
           <p className="mt-1 flex items-center gap-2 text-muted"><Crest team={team} size={26} /> {team.name}</p>
         </div>
       </div>
-      <p className="mt-4 rounded-xl bg-info p-4 text-lg font-bold">{summary.join(' • ') || quiet}</p>
+      <ul className="mt-4 space-y-1 rounded-xl bg-soft p-4 text-lg leading-tight font-bold">
+        {(summary.length > 0 ? summary : [quiet]).map((line) => <li key={String(line)}>{line}</li>)}
+      </ul>
     </Dialog>
   );
 }
@@ -172,9 +175,9 @@ export function PitchLineup({ detail }: { detail: MatchDetail }) {
   return (
     <section aria-label="Titulares en la cancha">
       <p className="mb-2 text-muted">Toca a un jugador para ver su partido.</p>
-      <div className="-mx-4 overflow-hidden sm:mx-0 sm:rounded-2xl">
+      <div className="-mx-3 overflow-hidden rounded-xl sm:mx-0">
         <TeamStrip detail={detail} side="home" />
-        <div className="bg-pitch p-1.5">
+        <div className="bg-pitch bg-[repeating-linear-gradient(to_bottom,transparent_0_10%,var(--color-pitch-stripe)_10%_20%)] p-1.5">
           <div className="grid grid-rows-[1fr_1fr] border-2 border-pitch-line">
             <Half detail={detail} side="home" lineup={home} onSelect={({ id }) => setSelected({ side: 'home', id })} />
             <Half detail={detail} side="away" lineup={away} onSelect={({ id }) => setSelected({ side: 'away', id })} />

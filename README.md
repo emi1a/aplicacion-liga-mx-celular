@@ -38,18 +38,27 @@ Con la dirección `http://` de tu Wi-Fi se crea un acceso directo, pero los nave
 
 ## Comodidades
 
-- **Modo oscuro:** botón de luna o sol en la cabecera. Mientras nadie lo toque, sigue la preferencia del teléfono.
-- **Mi equipo:** su partido va hasta arriba en *Hoy* mientras no termine, y la *Tabla* empieza con su lugar, puntos y zona.
-- **Aviso de gol:** aparece 12 segundos si el marcador sube mientras se ve el partido. La vibración se apaga al final de esa pantalla; en iPhone no existe porque Safari no la permite.
+- **Opciones:** en la cabecera. Reúne el tema (claro, oscuro o automático), el tamaño de letra, la vibración, la guía para ponerla en la pantalla de inicio y el Modo Demo.
+- **Mi equipo:** su nombre queda en la cabecera, su partido va hasta arriba en *Hoy* mientras no termine, y la *Tabla* empieza con su lugar, puntos y zona.
+- **Aviso de gol:** aparece 12 segundos si el marcador sube mientras se ve el partido. La vibración se apaga en *Opciones*; en iPhone no aparece porque Safari no la permite.
 - **Alineaciones en la cancha:** los 22 titulares en su posición; al tocar a uno se ve su nombre completo y lo que hizo.
-- **Estadísticas:** en verde, quien va arriba en cada dato. En faltas, posición adelantada y tarjetas no se marca a nadie.
-- **Compartir marcador:** botón hasta abajo del partido; abre el menú de compartir del teléfono, que los navegadores solo ofrecen con HTTPS. Con `http://` abre WhatsApp directamente.
+- **Punto verde junto a "Liga MX":** hay partidos en vivo.
+- **Estadísticas:** una barra por dato con lo que le toca a cada equipo y, en verde, quien va arriba. En faltas, posición adelantada y tarjetas no se marca a nadie.
+- **Compartir marcador:** botón arriba del partido; abre el menú de compartir del teléfono, que los navegadores solo ofrecen con HTTPS. Con `http://` abre WhatsApp directamente.
 
-Las preferencias se guardan en el teléfono. Los colores de ambos modos están en `client/src/index.css`.
+Las preferencias se guardan en el teléfono. Los colores de ambos modos, las superficies y el movimiento están en `client/src/index.css`.
+
+### Diseño
+
+La app se ve como un tablero de estadio: cabecera y marcador en verde oscuro con números grandes. Tres reglas la mantienen pareja:
+
+- **Letras:** [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), hecha para baja visión, en todo el texto; Barlow Condensed solo en títulos y números de marcador. Van dentro de la app (`client/public/fonts`, licencia OFL incluida), sin pedirlas a otro servidor.
+- **Colores con un solo significado:** azul es el local y naranja el visitante, igual en la cancha que en las estadísticas; dorado es tu equipo; verde vivo, en juego.
+- **Sombra solo en lo que flota** (avisos, diálogos y el marcador fijo). Lo demás se separa con un borde fino.
 
 ## Modo Demo
 
-Al final de la pestaña **En Vivo / Hoy** está *Modo Demo*. Simula un América vs Chivas en el que cada minuto dura 4 segundos, un Tigres vs Monterrey con alineación ya publicada y un partido futuro sin alineación. Los jugadores son inventados.
+Se activa en **Opciones** y se sale desde ahí o con el botón *Salir* de la franja amarilla. Simula un América vs Chivas en el que cada minuto dura 4 segundos, un Tigres vs Monterrey con alineación ya publicada y un partido futuro sin alineación. Los jugadores son inventados.
 
 ## Cómo está hecha
 

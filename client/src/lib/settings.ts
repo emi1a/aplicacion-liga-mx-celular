@@ -48,8 +48,8 @@ const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
 const isDark = (stored: string | null, system: boolean) => (stored === null ? system : stored === 'oscuro');
 
-/** Mismo color que la cabecera (--color-header) para que la barra del teléfono combine. */
-const THEME_COLOR = { claro: '#0f172a', oscuro: '#020617' };
+/** Mismo color que la cabecera (--color-shell) para que la barra del teléfono combine. */
+const THEME_COLOR = { claro: '#123d29', oscuro: '#14301f' };
 
 function applyTheme(dark: boolean): void {
   const theme = dark ? 'oscuro' : 'claro';
@@ -62,13 +62,16 @@ function onSystemChange(notify: () => void): () => void {
   return () => systemDark.removeEventListener('change', notify);
 }
 
-/** Lo que la persona eligió o, si nunca tocó el botón, lo que diga su teléfono. */
-export function useDarkMode(): [boolean, () => void] {
+export type ThemeChoice = 'claro' | 'oscuro' | 'automatico';
+
+/** Lo que la persona eligió; en automático (o si nunca eligió) manda la preferencia del teléfono. */
+export function useTheme(): [ThemeChoice, (choice: ThemeChoice) => void] {
   const [stored, setStored] = useStored(KEYS.theme);
   const system = useSyncExternalStore(onSystemChange, () => systemDark.matches);
   const dark = isDark(stored, system);
   useLayoutEffect(() => applyTheme(dark), [dark]);
-  return [dark, () => setStored(dark ? 'claro' : 'oscuro')];
+  const choice = stored === 'claro' || stored === 'oscuro' ? stored : 'automatico';
+  return [choice, (next) => setStored(next === 'automatico' ? null : next)];
 }
 
 // Se aplican antes de pintar para que la letra y los colores no "brinquen" al abrir la app.

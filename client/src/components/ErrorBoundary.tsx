@@ -12,7 +12,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
     if (!this.state.failed) return this.props.children;
     return (
       <main className="mx-auto max-w-xl px-4 py-16 text-center">
-        <h1 className="text-2xl font-extrabold">Algo salió mal</h1>
+        <h1 className="text-3xl font-bold">Algo salió mal</h1>
         <p className="mt-2">Toca el botón para volver a abrir la app.</p>
         <button
           type="button"

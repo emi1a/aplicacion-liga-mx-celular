@@ -6,8 +6,8 @@ import { PitchLineup } from './PitchLineup.tsx';
 
 function PlayerRow({ player }: { player: Player }) {
   return (
-    <li className="flex min-h-14 items-center gap-3 border-t-2 border-divider px-4 py-2">
-      <span className="flex h-10 min-w-11 shrink-0 items-center justify-center rounded-lg bg-badge px-1.5 text-lg font-extrabold text-white tabular-nums">
+    <li className="flex min-h-14 items-center gap-3 border-t border-line px-4 py-2">
+      <span className="flex h-10 min-w-11 shrink-0 items-center justify-center rounded-md bg-badge px-1.5 font-display text-2xl font-bold text-white tabular-nums">
         {player.number ?? '–'}
       </span>
       <span className="leading-tight">
@@ -31,8 +31,8 @@ function PlayerRow({ player }: { player: Player }) {
 function PlayerGroup({ title, players }: { title: string; players: Player[] }) {
   if (players.length === 0) return null;
   return (
-    <section className="overflow-hidden rounded-2xl border-2 border-line bg-card">
-      <h3 className="bg-soft px-4 py-3 text-lg font-extrabold">{title}</h3>
+    <section className="card overflow-hidden">
+      <h3 className="px-4 py-3 text-lg font-bold">{title}</h3>
       <ul>{players.map((player) => <PlayerRow key={player.id} player={player} />)}</ul>
     </section>
   );
@@ -46,7 +46,7 @@ export function Lineups({ detail }: { detail: MatchDetail }) {
   if (!lineups.home && !lineups.away) {
     const waiting = match.status === 'scheduled';
     return (
-      <div className="rounded-2xl border-2 border-blue-300 bg-info p-5 text-center">
+      <div className="card p-5 text-center">
         <Clock aria-hidden size={40} className="mx-auto mb-2 text-accent" />
         <p className="text-lg font-bold">
           {waiting ? 'La alineación todavía no se publica' : 'No tenemos la alineación de este partido'}
@@ -59,16 +59,16 @@ export function Lineups({ detail }: { detail: MatchDetail }) {
   return (
     <div className="space-y-4">
       <PitchLineup detail={detail} />
-      <h2 className="pt-2 text-xl leading-tight font-extrabold">Técnico y suplentes</h2>
-      <div className="grid grid-cols-2 gap-3">
+      <h2 className="pt-2 text-2xl leading-tight font-bold">Técnico y suplentes</h2>
+      <div role="group" aria-label="Elige un equipo" className="grid grid-cols-2 gap-0.5 rounded-xl border border-line-strong bg-soft p-0.75">
         {(['home', 'away'] as const).map((value) => (
           <button
             key={value}
             type="button"
             aria-pressed={side === value}
             onClick={() => setSide(value)}
-            className={`flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl border-2 p-2 leading-tight font-bold ${
-              side === value ? 'border-strong bg-strong text-on-strong' : 'border-line-strong bg-card'
+            className={`flex min-h-16 flex-col items-center justify-center gap-1 rounded-lg p-2 leading-tight font-bold ${
+              side === value ? 'bg-action text-on-action' : 'active:bg-line'
             }`}
           >
             <Crest team={match[value].team} size={32} />
@@ -79,13 +79,13 @@ export function Lineups({ detail }: { detail: MatchDetail }) {
       </div>
 
       {!lineup && (
-        <p className="rounded-2xl border-2 border-blue-300 bg-info p-4 font-bold">
+        <p className="card p-4 font-bold">
           La alineación de {match[side].team.name} todavía no se publica.
         </p>
       )}
       {lineup && (
         <>
-          <div className="rounded-2xl border-2 border-line bg-card p-4">
+          <div className="card p-4">
             <p className="text-muted">Director Técnico</p>
             <p className="text-lg font-bold">{lineup.coach ?? 'Sin información por ahora'}</p>
           </div>

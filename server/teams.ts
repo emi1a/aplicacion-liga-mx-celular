@@ -1,7 +1,7 @@
 import type { Team } from '../shared/types.ts';
 
 /** Nombre con el que la gente conoce a cada equipo, y cómo lo llama cada API. */
-const KNOWN_TEAMS: ReadonlyArray<{ id: string; name: string; aliases: readonly string[] }> = [
+export const KNOWN_TEAMS: ReadonlyArray<{ id: string; name: string; aliases: readonly string[] }> = [
   { id: 'america', name: 'América', aliases: ['club america'] },
   { id: 'atlante', name: 'Atlante', aliases: [] },
   { id: 'atlas', name: 'Atlas', aliases: [] },
