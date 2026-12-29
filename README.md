@@ -1,5 +1,71 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Aplicacion LIGA MX Celular
+# Liga MX en tu celular
 
-Created in [T3 Code](https://t3.codes).
+Aplicación web instalable (PWA) para seguir la Liga MX con letra grande, botones grandes y todo en español: partidos en vivo, goles, cambios, tarjetas, alineaciones, jornadas y tabla general. Sin registro y sin claves.
+
+## Correrla en la computadora
+
+Requiere [Node.js](https://nodejs.org) 22.18 o más reciente.
+
+```bash
+npm install
+npm run build
+npm start
+```
+
+Abre <http://localhost:3000>. Para usar otro puerto, copia `.env.example` como `.env` y cambia `PORT`.
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo con recarga automática (mismo puerto) |
+| `npm test` | Pruebas |
+| `npm run build` | Revisa tipos y compila a `dist/` |
+| `npm run icons` | Regenera los íconos PNG a partir de `assets/icon.svg` |
+
+## Abrirla en el celular
+
+1. Conecta el teléfono al **mismo Wi-Fi** que la computadora.
+2. Al arrancar, el servidor muestra una dirección como `http://192.168.1.4:3000`. Escríbela en el navegador del teléfono.
+3. Si no abre, permite Node.js en el Firewall de Windows (red privada).
+
+### Agregarla a la pantalla de inicio
+
+- **iPhone (Safari):** Compartir → *Agregar a inicio*.
+- **Android (Chrome):** menú ⋮ → *Agregar a la pantalla principal* o *Instalar app*.
+
+Con la dirección `http://` de tu Wi-Fi se crea un acceso directo, pero los navegadores solo permiten la instalación completa y el Service Worker con **HTTPS**. Para usarla fuera de casa y sin depender de tu computadora, publícala en cualquier servicio que ejecute Node.js (compilar: `npm install && npm run build`; iniciar: `npm start`; respeta la variable `PORT`).
+
+## Modo Demo
+
+Al final de la pestaña **En Vivo / Hoy** está *Modo Demo*. Simula un América vs Chivas en el que cada minuto dura 4 segundos, un Tigres vs Monterrey con alineación ya publicada y un partido futuro sin alineación. Los jugadores son inventados.
+
+## Cómo está hecha
+
+```
+client/   React + Vite + Tailwind (pantallas, componentes y utilidades)
+server/   Express: proxy, caché en memoria y proveedores de datos
+shared/   Tipos que usan ambos lados
+tests/    Pruebas con respuestas reales de ESPN recortadas
+```
+
+El teléfono solo habla con `/api/*`. El servidor consulta la fuente, la traduce a un modelo común (`shared/types.ts`) y la guarda en memoria:
+
+| Dato | Se renueva cada |
+| --- | --- |
+| Marcadores | 20 s |
+| Detalle en vivo o a menos de 90 min de empezar | 20 s |
+| Detalle de un partido futuro | 5 min |
+| Detalle de un partido finalizado | 1 h |
+| Tabla general | 10 min |
+
+Si la fuente falla, se muestra el último dato conocido con un aviso.
+
+### Fuentes de datos
+
+- **ESPN** (`mex.1`), la predeterminada. Son endpoints públicos pero no documentados, así que pueden cambiar sin aviso. Particularidades a diciembre de 2026:
+  - Los rangos `dates=AAAAMMDD-AAAAMMDD` responden error 400; se consulta por mes (`AAAAMM`) y por día.
+  - La tabla está en `/apis/v2/…/standings`; la ruta `/apis/site/v2/…/standings` responde 404.
+  - No informa el número de jornada. `server/rounds.ts` lo deduce del calendario; en el Apertura 2026 acierta los 153 partidos.
+  - No informa al Director Técnico.
+- **API-Football**, opcional. Con `API_FOOTBALL_KEY` en `.env` entra como respaldo si ESPN falla; con `MATCH_PROVIDER=api-football` pasa a ser la principal. Revisa la cuota de tu plan: consultar cada 20 s gasta muchas peticiones.

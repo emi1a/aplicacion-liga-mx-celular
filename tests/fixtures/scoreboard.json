@@ -1,0 +1,199 @@
+{
+ "events": [
+  {
+   "id": "401944096",
+   "date": "2027-01-09T01:00Z",
+   "season": {
+    "year": 2026,
+    "type": 14270,
+    "slug": "torneo-clausura"
+   },
+   "status": {
+    "clock": 0,
+    "displayClock": "0'",
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Fri, January 8th at 8:00 PM EST",
+     "shortDetail": "Scheduled"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401944096",
+     "date": "2027-01-09T01:00Z",
+     "timeValid": true,
+     "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Fri, January 8th at 8:00 PM EST",
+       "shortDetail": "Scheduled"
+      }
+     },
+     "venue": {
+      "fullName": "Estadio Banorte"
+     },
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "0",
+       "team": {
+        "id": "226",
+        "displayName": "Atlante",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/226.png"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "0",
+       "team": {
+        "id": "222",
+        "displayName": "Querétaro",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/222.png"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401943976",
+   "date": "2027-01-09T03:00Z",
+   "season": {
+    "year": 2026,
+    "type": 14270,
+    "slug": "torneo-clausura"
+   },
+   "status": {
+    "clock": 0,
+    "displayClock": "0'",
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Fri, January 8th at 10:00 PM EST",
+     "shortDetail": "Scheduled"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401943976",
+     "date": "2027-01-09T03:00Z",
+     "timeValid": true,
+     "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Fri, January 8th at 10:00 PM EST",
+       "shortDetail": "Scheduled"
+      }
+     },
+     "venue": {
+      "fullName": "Estadio Jalisco"
+     },
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "0",
+       "team": {
+        "id": "216",
+        "displayName": "Atlas",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/216.png"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "0",
+       "team": {
+        "id": "228",
+        "displayName": "León",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/228.png"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401944065",
+   "date": "2027-01-09T03:00Z",
+   "season": {
+    "year": 2026,
+    "type": 14270,
+    "slug": "torneo-clausura"
+   },
+   "status": {
+    "clock": 0,
+    "displayClock": "0'",
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Fri, January 8th at 10:00 PM EST",
+     "shortDetail": "Scheduled"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401944065",
+     "date": "2027-01-09T03:00Z",
+     "timeValid": true,
+     "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Fri, January 8th at 10:00 PM EST",
+       "shortDetail": "Scheduled"
+      }
+     },
+     "venue": {
+      "fullName": "Estadio Olímpico Benito Juárez"
+     },
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "0",
+       "team": {
+        "id": "17851",
+        "displayName": "FC Juárez",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17851.png"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "0",
+       "team": {
+        "id": "218",
+        "displayName": "Cruz Azul",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/218.png"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

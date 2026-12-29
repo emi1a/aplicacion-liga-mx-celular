@@ -1,0 +1,573 @@
+{
+ "children": [
+  {
+   "name": "2026 Torneo Apertura",
+   "standings": {
+    "entries": [
+     {
+      "team": {
+       "id": "219",
+       "displayName": "Guadalajara",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/219.png"
+        }
+       ]
+      },
+      "note": {
+       "color": "#81D6AC",
+       "description": "Qualifies for playoffs",
+       "rank": 1
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": 12
+       },
+       {
+        "name": "points",
+        "value": 33
+       },
+       {
+        "name": "rank",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "218",
+       "displayName": "Cruz Azul",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/218.png"
+        }
+       ]
+      },
+      "note": {
+       "color": "#81D6AC",
+       "description": "Qualifies for playoffs",
+       "rank": 2
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": 10
+       },
+       {
+        "name": "points",
+        "value": 32
+       },
+       {
+        "name": "rank",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "227",
+       "displayName": "América",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/227.png"
+        }
+       ]
+      },
+      "note": {
+       "color": "#81D6AC",
+       "description": "Qualifies for playoffs",
+       "rank": 3
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": 14
+       },
+       {
+        "name": "points",
+        "value": 30
+       },
+       {
+        "name": "rank",
+        "value": 3
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "216",
+       "displayName": "Atlas",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/216.png"
+        }
+       ]
+      },
+      "note": {
+       "color": "#81D6AC",
+       "description": "Qualifies for playoffs",
+       "rank": 4
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": -3
+       },
+       {
+        "name": "points",
+        "value": 28
+       },
+       {
+        "name": "rank",
+        "value": 4
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "223",
+       "displayName": "Toluca",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/223.png"
+        }
+       ]
+      },
+      "note": {
+       "color": "#81D6AC",
+       "description": "Qualifies for playoffs",
+       "rank": 5
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": 12
+       },
+       {
+        "name": "points",
+        "value": 27
+       },
+       {
+        "name": "rank",
+        "value": 5
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "220",
+       "displayName": "Monterrey",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/220.png"
+        }
+       ]
+      },
+      "note": {
+       "color": "#81D6AC",
+       "description": "Qualifies for playoffs",
+       "rank": 6
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": 4
+       },
+       {
+        "name": "points",
+        "value": 27
+       },
+       {
+        "name": "rank",
+        "value": 6
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "228",
+       "displayName": "León",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/228.png"
+        }
+       ]
+      },
+      "note": {
+       "color": "#81D6AC",
+       "description": "Qualifies for playoffs",
+       "rank": 7
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": 3
+       },
+       {
+        "name": "points",
+        "value": 26
+       },
+       {
+        "name": "rank",
+        "value": 7
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "234",
+       "displayName": "Pachuca",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/234.png"
+        }
+       ]
+      },
+      "note": {
+       "color": "#81D6AC",
+       "description": "Qualifies for playoffs",
+       "rank": 8
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": 11
+       },
+       {
+        "name": "points",
+        "value": 25
+       },
+       {
+        "name": "rank",
+        "value": 8
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "10125",
+       "displayName": "Tijuana",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/10125.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": 4
+       },
+       {
+        "name": "points",
+        "value": 25
+       },
+       {
+        "name": "rank",
+        "value": 9
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "225",
+       "displayName": "Santos",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/225.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": 2
+       },
+       {
+        "name": "points",
+        "value": 25
+       },
+       {
+        "name": "rank",
+        "value": 10
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "233",
+       "displayName": "Pumas UNAM",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/233.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": -4
+       },
+       {
+        "name": "points",
+        "value": 21
+       },
+       {
+        "name": "rank",
+        "value": 11
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "222",
+       "displayName": "Querétaro",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/222.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": -6
+       },
+       {
+        "name": "points",
+        "value": 21
+       },
+       {
+        "name": "rank",
+        "value": 12
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "231",
+       "displayName": "Puebla",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/231.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": -4
+       },
+       {
+        "name": "points",
+        "value": 20
+       },
+       {
+        "name": "rank",
+        "value": 13
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "15720",
+       "displayName": "Atlético de San Luis",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/15720.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": -5
+       },
+       {
+        "name": "points",
+        "value": 20
+       },
+       {
+        "name": "rank",
+        "value": 14
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "232",
+       "displayName": "Tigres UANL",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/232.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": -7
+       },
+       {
+        "name": "points",
+        "value": 18
+       },
+       {
+        "name": "rank",
+        "value": 15
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "229",
+       "displayName": "Necaxa",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/229.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": -11
+       },
+       {
+        "name": "points",
+        "value": 14
+       },
+       {
+        "name": "rank",
+        "value": 16
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "226",
+       "displayName": "Atlante",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/226.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": -11
+       },
+       {
+        "name": "points",
+        "value": 14
+       },
+       {
+        "name": "rank",
+        "value": 17
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "17851",
+       "displayName": "FC Juárez",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/17851.png"
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 17
+       },
+       {
+        "name": "pointDifferential",
+        "value": -21
+       },
+       {
+        "name": "points",
+        "value": 12
+       },
+       {
+        "name": "rank",
+        "value": 18
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

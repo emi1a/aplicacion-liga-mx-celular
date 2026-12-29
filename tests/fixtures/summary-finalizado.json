@@ -1,0 +1,1900 @@
+{
+ "header": {
+  "id": "401876907",
+  "competitions": [
+   {
+    "id": "401876907",
+    "date": "2026-11-07T23:00Z",
+    "status": {
+     "type": {
+      "id": "28",
+      "name": "STATUS_FULL_TIME",
+      "state": "post",
+      "completed": true,
+      "description": "Full Time",
+      "detail": "FT",
+      "shortDetail": "FT"
+     }
+    },
+    "competitors": [
+     {
+      "homeAway": "home",
+      "score": "1",
+      "team": {
+       "id": "216",
+       "displayName": "Atlas",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/216.png"
+        }
+       ]
+      }
+     },
+     {
+      "homeAway": "away",
+      "score": "4",
+      "team": {
+       "id": "234",
+       "displayName": "Pachuca",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/234.png"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "gameInfo": {
+  "venue": {
+   "fullName": "Estadio Jalisco"
+  }
+ },
+ "rosters": [
+  {
+   "homeAway": "home",
+   "formation": "3-4-2-1",
+   "roster": [
+    {
+     "starter": true,
+     "jersey": "12",
+     "athlete": {
+      "id": "185147",
+      "displayName": "Camilo Vargas"
+     },
+     "position": {
+      "name": "Goalkeeper",
+      "displayName": "Goalkeeper",
+      "abbreviation": "G"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "28",
+     "athlete": {
+      "id": "225440",
+      "displayName": "Manuel Capasso"
+     },
+     "position": {
+      "name": "Center Defender",
+      "displayName": "Center Defender",
+      "abbreviation": "CD"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "44",
+     "athlete": {
+      "id": "263224",
+      "displayName": "Juanjo Purata"
+     },
+     "position": {
+      "name": "Center Left Defender",
+      "displayName": "Center Left Defender",
+      "abbreviation": "CD-L"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "19",
+     "athlete": {
+      "id": "234447",
+      "displayName": "Adonis Frias"
+     },
+     "position": {
+      "name": "Center Right Defender",
+      "displayName": "Center Right Defender",
+      "abbreviation": "CD-R"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "26",
+     "athlete": {
+      "id": "178839",
+      "displayName": "Aldo Rocha"
+     },
+     "position": {
+      "name": "Center Left Midfielder",
+      "displayName": "Center Left Midfielder",
+      "abbreviation": "CM-L"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "18",
+     "athlete": {
+      "id": "364455",
+      "displayName": "Elías Montiel"
+     },
+     "position": {
+      "name": "Center Right Midfielder",
+      "displayName": "Center Right Midfielder",
+      "abbreviation": "CM-R"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "16",
+     "athlete": {
+      "id": "233688",
+      "displayName": "Milton Valenzuela"
+     },
+     "position": {
+      "name": "Left Midfielder",
+      "displayName": "Left Midfielder",
+      "abbreviation": "LM"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "23",
+     "athlete": {
+      "id": "386935",
+      "displayName": "Sergio Hernandez"
+     },
+     "position": {
+      "name": "Right Midfielder",
+      "displayName": "Right Midfielder",
+      "abbreviation": "RM"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "9",
+     "athlete": {
+      "id": "309574",
+      "displayName": "Florián Monzón"
+     },
+     "position": {
+      "name": "Forward",
+      "displayName": "Forward",
+      "abbreviation": "F"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "10",
+     "athlete": {
+      "id": "312549",
+      "displayName": "Luís Esteves"
+     },
+     "position": {
+      "name": "Center Left Forward",
+      "displayName": "Center Left Forward",
+      "abbreviation": "CF-L"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "20",
+     "athlete": {
+      "id": "290593",
+      "displayName": "Kevin Zenón"
+     },
+     "position": {
+      "name": "Center Right Forward",
+      "displayName": "Center Right Forward",
+      "abbreviation": "CF-R"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "192",
+     "athlete": {
+      "id": "383233",
+      "displayName": "Jesús Serrato"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "4",
+     "athlete": {
+      "id": "270210",
+      "displayName": "Adrián Mora"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "13",
+     "athlete": {
+      "id": "233106",
+      "displayName": "Gaddi Aguirre"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "27",
+     "athlete": {
+      "id": "366679",
+      "displayName": "Víctor Ríos"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "17",
+     "athlete": {
+      "id": "271502",
+      "displayName": "José Lozano"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "5",
+     "athlete": {
+      "id": "312586",
+      "displayName": "Jorge Rodríguez"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "203",
+     "athlete": {
+      "id": "407291",
+      "displayName": "José Martín"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "22",
+     "athlete": {
+      "id": "291114",
+      "displayName": "Antonio Sánchez"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "8",
+     "athlete": {
+      "id": "219646",
+      "displayName": "Ryan Mmaee"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "58",
+     "athlete": {
+      "id": "12425",
+      "displayName": "Alfonso González"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    }
+   ]
+  },
+  {
+   "homeAway": "away",
+   "formation": "4-2-3-1",
+   "roster": [
+    {
+     "starter": true,
+     "jersey": "25",
+     "athlete": {
+      "id": "259439",
+      "displayName": "Carlos Moreno"
+     },
+     "position": {
+      "name": "Goalkeeper",
+      "displayName": "Goalkeeper",
+      "abbreviation": "G"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "2",
+     "athlete": {
+      "id": "268843",
+      "displayName": "Sergio Barreto"
+     },
+     "position": {
+      "name": "Center Left Defender",
+      "displayName": "Center Left Defender",
+      "abbreviation": "CD-L"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "4",
+     "athlete": {
+      "id": "194921",
+      "displayName": "Eduardo Bauermann"
+     },
+     "position": {
+      "name": "Center Right Defender",
+      "displayName": "Center Right Defender",
+      "abbreviation": "CD-R"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "15",
+     "athlete": {
+      "id": "228355",
+      "displayName": "Francisco Venegas"
+     },
+     "position": {
+      "name": "Left Back",
+      "displayName": "Left Back",
+      "abbreviation": "LB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "13",
+     "athlete": {
+      "id": "364454",
+      "displayName": "Jorge Berlanga"
+     },
+     "position": {
+      "name": "Right Back",
+      "displayName": "Right Back",
+      "abbreviation": "RB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "7",
+     "athlete": {
+      "id": "176489",
+      "displayName": "Rodolfo Pizarro"
+     },
+     "position": {
+      "name": "Attacking Midfielder",
+      "displayName": "Attacking Midfielder",
+      "abbreviation": "AM"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "26",
+     "athlete": {
+      "id": "326072",
+      "displayName": "Alan Bautista"
+     },
+     "position": {
+      "name": "Left Midfielder",
+      "displayName": "Left Midfielder",
+      "abbreviation": "LM"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "16",
+     "athlete": {
+      "id": "233978",
+      "displayName": "Christian Rivera"
+     },
+     "position": {
+      "name": "Right Midfielder",
+      "displayName": "Right Midfielder",
+      "abbreviation": "RM"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "23",
+     "athlete": {
+      "id": "127570",
+      "displayName": "Salomón Rondón"
+     },
+     "position": {
+      "name": "Forward",
+      "displayName": "Forward",
+      "abbreviation": "F"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "11",
+     "athlete": {
+      "id": "229552",
+      "displayName": "Oussama Idrissi"
+     },
+     "position": {
+      "name": "Attacking Midfielder Left",
+      "displayName": "Attacking Midfielder Left",
+      "abbreviation": "AM-L"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "21",
+     "athlete": {
+      "id": "160562",
+      "displayName": "Javier Vallejo"
+     },
+     "position": {
+      "name": "Attacking Midfielder Right",
+      "displayName": "Attacking Midfielder Right",
+      "abbreviation": "AM-R"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": false,
+     "jersey": "9",
+     "athlete": {
+      "id": "333706",
+      "displayName": "Adrián Alcaraz"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "207",
+     "athlete": {
+      "id": "3145685",
+      "displayName": "Ian Josué Zavala Osorio"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "12",
+     "athlete": {
+      "id": "357437",
+      "displayName": "Sebastian Santos"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "32",
+     "athlete": {
+      "id": "347613",
+      "displayName": "Pedro Budib"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "31",
+     "athlete": {
+      "id": "313058",
+      "displayName": "Jose Eulogio Téllez"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "211",
+     "athlete": {
+      "id": "417623",
+      "displayName": "Cristóbal Hernández"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "206",
+     "athlete": {
+      "id": "3129848",
+      "displayName": "Thomas Alexander Contreras Hernández"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "6",
+     "athlete": {
+      "id": "302128",
+      "displayName": "Mauricio Isais"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "28",
+     "athlete": {
+      "id": "286713",
+      "displayName": "Andrés Arroyo"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "29",
+     "athlete": {
+      "id": "195349",
+      "displayName": "Kenedy"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    }
+   ]
+  }
+ ],
+ "keyEvents": [
+  {
+   "id": "55018518",
+   "type": {
+    "id": "80",
+    "text": "Kickoff",
+    "type": "kickoff"
+   },
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 0,
+    "displayValue": ""
+   },
+   "shootout": false
+  },
+  {
+   "id": "55019281",
+   "type": {
+    "id": "97",
+    "text": "Own Goal",
+    "type": "own-goal"
+   },
+   "text": "Own Goal by Manuel Capasso, Atlas. Atlas 0, Pachuca 1.",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 287,
+    "displayValue": "5'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "225440",
+      "displayName": "Manuel Capasso"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55019425",
+   "type": {
+    "id": "94",
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "Alán Bautista (Pachuca) is shown the yellow card for a bad foul.",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 419,
+    "displayValue": "7'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "326072",
+      "displayName": "Alan Bautista"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55019670",
+   "type": {
+    "id": "70",
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "Goal! Atlas 0, Pachuca 2. Oussama Idrissi (Pachuca) right footed shot from the left side of the box to the bottom right corner. Assisted by Salomón Rondón.",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 662,
+    "displayValue": "12'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "229552",
+      "displayName": "Oussama Idrissi"
+     }
+    },
+    {
+     "athlete": {
+      "id": "127570",
+      "displayName": "Salomón Rondón"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55019789",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "text": "Delay in match because of an injury Juan Purata (Atlas).",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 811,
+    "displayValue": "14'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55019790",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 811,
+    "displayValue": "14'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55019877",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "text": "Delay over. They are ready to continue.",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 853,
+    "displayValue": "15'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55019878",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 853,
+    "displayValue": "15'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55020028",
+   "type": {
+    "id": "94",
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "Aldo Rocha (Atlas) is shown the yellow card for a bad foul.",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 1026,
+    "displayValue": "18'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "178839",
+      "displayName": "Aldo Rocha"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55021740",
+   "type": {
+    "id": "81",
+    "text": "Halftime",
+    "type": "halftime"
+   },
+   "text": "First Half ends, Atlas 0, Pachuca 2.",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 2700,
+    "displayValue": "45'+3'"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55021996",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Atlas. Ryan Mmaee replaces Milton Valenzuela.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 2700,
+    "displayValue": "45'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "219646",
+      "displayName": "Ryan Mmaee"
+     }
+    },
+    {
+     "athlete": {
+      "id": "233688",
+      "displayName": "Milton Valenzuela"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55021998",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Atlas. Rivaldo Lozano replaces Aldo Rocha.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 2700,
+    "displayValue": "45'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "271502",
+      "displayName": "José Lozano"
+     }
+    },
+    {
+     "athlete": {
+      "id": "178839",
+      "displayName": "Aldo Rocha"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55021997",
+   "type": {
+    "id": "82",
+    "text": "Start 2nd Half",
+    "type": "start-2nd-half"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 2700,
+    "displayValue": "45'"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55022141",
+   "type": {
+    "id": "70",
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "Goal! Atlas 1, Pachuca 2. Manuel Capasso (Atlas) right footed shot from the centre of the box to the top left corner following a corner.Goal confirmed following VAR Review.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3060,
+    "displayValue": "51'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "225440",
+      "displayName": "Manuel Capasso"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55022185",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3062,
+    "displayValue": "52'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55022342",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3203,
+    "displayValue": "54'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55023171",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "text": "Delay in match because of an injury Christian Rivera (Pachuca).",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3424,
+    "displayValue": "58'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55022979",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3424,
+    "displayValue": "58'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55023172",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "text": "Delay over. They are ready to continue.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3448,
+    "displayValue": "58'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55023173",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3448,
+    "displayValue": "58'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55023345",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "text": "Delay in match because of an injury Jorge Berlanga (Pachuca).",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3536,
+    "displayValue": "59'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55023344",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3536,
+    "displayValue": "59'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55023389",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "text": "Delay over. They are ready to continue.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3595,
+    "displayValue": "60'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55023390",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3595,
+    "displayValue": "60'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55023510",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Pachuca. Kenedy replaces Alán Bautista.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3611,
+    "displayValue": "61'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "195349",
+      "displayName": "Kenedy"
+     }
+    },
+    {
+     "athlete": {
+      "id": "326072",
+      "displayName": "Alan Bautista"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55023511",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Pachuca. Sebastián Santos replaces Nicolás Vallejo because of an injury.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3638,
+    "displayValue": "61'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "357437",
+      "displayName": "Sebastian Santos"
+     }
+    },
+    {
+     "athlete": {
+      "id": "160562",
+      "displayName": "Javier Vallejo"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55023832",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "text": "Delay in match because of an injury Carlos Moreno (Pachuca).",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3747,
+    "displayValue": "63'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55023830",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3747,
+    "displayValue": "63'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55024060",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "text": "Delay over. They are ready to continue.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3821,
+    "displayValue": "64'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55024061",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3821,
+    "displayValue": "64'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55025416",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Pachuca. Mauricio Isaís replaces Oussama Idrissi.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4248,
+    "displayValue": "71'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "302128",
+      "displayName": "Mauricio Isais"
+     }
+    },
+    {
+     "athlete": {
+      "id": "229552",
+      "displayName": "Oussama Idrissi"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55025513",
+   "type": {
+    "id": "94",
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "Luís Esteves (Atlas) is shown the yellow card.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4439,
+    "displayValue": "74'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "312549",
+      "displayName": "Luís Esteves"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55025558",
+   "type": {
+    "id": "98",
+    "text": "Penalty - Scored",
+    "type": "penalty---scored"
+   },
+   "text": "Goal! Atlas 1, Pachuca 3. Salomón Rondón (Pachuca) converts the penalty with a right footed shot to the bottom left corner.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4498,
+    "displayValue": "75'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "127570",
+      "displayName": "Salomón Rondón"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55025685",
+   "type": {
+    "id": "94",
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "Ryan Mmaee (Atlas) is shown the yellow card.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4571,
+    "displayValue": "77'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "219646",
+      "displayName": "Ryan Mmaee"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55026775",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "text": "Delay in match because of an injury Kenedy (Pachuca).",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4835,
+    "displayValue": "81'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55026538",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4835,
+    "displayValue": "81'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55026778",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "text": "Delay over. They are ready to continue.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4861,
+    "displayValue": "82'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55026539",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4861,
+    "displayValue": "82'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55026540",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "text": "Delay in match (Atlas). VAR checking.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4863,
+    "displayValue": "82'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55026777",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4913,
+    "displayValue": "82'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "shootout": false
+  },
+  {
+   "id": "55026957",
+   "type": {
+    "id": "93",
+    "text": "Red Card",
+    "type": "red-card"
+   },
+   "text": "Adonis Frías (Atlas) is shown the red card.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4947,
+    "displayValue": "83'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "234447",
+      "displayName": "Adonis Frias"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55027063",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Atlas. José Martín replaces Florián Monzón.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4964,
+    "displayValue": "83'"
+   },
+   "team": {
+    "id": "216",
+    "displayName": "Atlas"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "407291",
+      "displayName": "José Martín"
+     }
+    },
+    {
+     "athlete": {
+      "id": "309574",
+      "displayName": "Florián Monzón"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55027296",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Pachuca. Adrián Alcaraz replaces Rodolfo Pizarro.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 5063,
+    "displayValue": "85'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "333706",
+      "displayName": "Adrián Alcaraz"
+     }
+    },
+    {
+     "athlete": {
+      "id": "176489",
+      "displayName": "Rodolfo Pizarro"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55027486",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Pachuca. Cristóbal Hernández replaces Salomón Rondón.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 5064,
+    "displayValue": "85'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "417623",
+      "displayName": "Cristóbal Hernández"
+     }
+    },
+    {
+     "athlete": {
+      "id": "127570",
+      "displayName": "Salomón Rondón"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55028362",
+   "type": {
+    "id": "173",
+    "text": "Goal - Volley",
+    "type": "goal---volley"
+   },
+   "text": "Goal! Atlas 1, Pachuca 4. Eduardo Bauermann (Pachuca) left footed shot from the right side of the six yard box to the top right corner. Assisted by Kenedy with a cross following a corner.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 5400,
+    "displayValue": "90'+2'"
+   },
+   "team": {
+    "id": "234",
+    "displayName": "Pachuca"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "194921",
+      "displayName": "Eduardo Bauermann"
+     }
+    },
+    {
+     "athlete": {
+      "id": "195349",
+      "displayName": "Kenedy"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "55029553",
+   "type": {
+    "id": "83",
+    "text": "End Regular Time",
+    "type": "end-regular-time"
+   },
+   "text": "Second Half ends, Atlas 1, Pachuca 4.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 5400,
+    "displayValue": "90'+10'"
+   },
+   "shootout": false
+  }
+ ],
+ "commentary": [
+  {},
+  {},
+  {
+   "play": {
+    "id": "55018707",
+    "type": {
+     "id": "68",
+     "text": "Offside",
+     "type": "offside"
+    },
+    "text": "Offside, Atlas. Luís Esteves is caught offside.",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 13,
+     "displayValue": "1'"
+    },
+    "team": {
+     "displayName": "Atlas"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Adonis Frias"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "play": {
+    "id": "55026776",
+    "type": {
+     "id": "172",
+     "text": "VAR - Referee decision cancelled",
+     "type": "var---referee-decision-cancelled"
+    },
+    "text": "VAR Decision: Card upgraded Adonis Frías (Atlas).",
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 4863,
+     "displayValue": "82'"
+    },
+    "team": {
+     "displayName": "Atlas"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Adonis Frias"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

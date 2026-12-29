@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+/* La letra usa rem y crece con "Aa+"; los espacios van en px para que no empujen el contenido. */
+@theme {
+  --spacing: 4px;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-base: 1rem;
+  --text-lg: 1.112rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.45rem;
+  --text-score: 2.25rem;
+  --text-score--line-height: 1;
+  --animate-live: live 1.6s ease-in-out infinite;
+
+  @keyframes live {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+html {
+  font-size: 18px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html[data-big-text] {
+  font-size: 21.6px;
+}
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(15 23 42 / 0.65);
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

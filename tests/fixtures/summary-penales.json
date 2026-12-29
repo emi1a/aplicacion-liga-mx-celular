@@ -1,0 +1,2017 @@
+{
+ "header": {
+  "id": "401938872",
+  "competitions": [
+   {
+    "id": "401938872",
+    "date": "2026-12-14T02:07Z",
+    "status": {
+     "type": {
+      "id": "47",
+      "name": "STATUS_FINAL_PEN",
+      "state": "post",
+      "completed": true,
+      "description": "Final Score - After Penalties",
+      "detail": "FT-Pens",
+      "shortDetail": "FT-Pens"
+     }
+    },
+    "leg": {
+     "value": 2,
+     "displayValue": "2nd Leg"
+    },
+    "competitors": [
+     {
+      "homeAway": "home",
+      "score": "2",
+      "shootoutScore": 4,
+      "aggregateScore": 3,
+      "team": {
+       "id": "219",
+       "displayName": "Guadalajara",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/219.png"
+        }
+       ]
+      }
+     },
+     {
+      "homeAway": "away",
+      "score": "1",
+      "shootoutScore": 5,
+      "aggregateScore": 3,
+      "team": {
+       "id": "218",
+       "displayName": "Cruz Azul",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/soccer/500/218.png"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "gameInfo": {
+  "venue": {
+   "fullName": "Estadio Akron"
+  }
+ },
+ "rosters": [
+  {
+   "homeAway": "home",
+   "formation": "3-4-2-1",
+   "roster": [
+    {
+     "starter": true,
+     "jersey": "1",
+     "athlete": {
+      "id": "290899",
+      "displayName": "Raúl Rangel"
+     },
+     "position": {
+      "name": "Goalkeeper",
+      "displayName": "Goalkeeper",
+      "abbreviation": "G"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "3",
+     "athlete": {
+      "id": "290889",
+      "displayName": "Diego Campillo"
+     },
+     "position": {
+      "name": "Center Defender",
+      "displayName": "Center Defender",
+      "abbreviation": "CD"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "2",
+     "athlete": {
+      "id": "37249",
+      "displayName": "José Castillo"
+     },
+     "position": {
+      "name": "Center Left Defender",
+      "displayName": "Center Left Defender",
+      "abbreviation": "CD-L"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "16",
+     "athlete": {
+      "id": "147715",
+      "displayName": "Luis Gabriel Rey"
+     },
+     "position": {
+      "name": "Center Right Defender",
+      "displayName": "Center Right Defender",
+      "abbreviation": "CD-R"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "17",
+     "athlete": {
+      "id": "228352",
+      "displayName": "Ricardo Marín"
+     },
+     "position": {
+      "name": "Center Left Midfielder",
+      "displayName": "Center Left Midfielder",
+      "abbreviation": "CM-L"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "28",
+     "athlete": {
+      "id": "131697",
+      "displayName": "Fernando Gonzalez"
+     },
+     "position": {
+      "name": "Center Right Midfielder",
+      "displayName": "Center Right Midfielder",
+      "abbreviation": "CM-R"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "5",
+     "athlete": {
+      "id": "297284",
+      "displayName": "Bryan González"
+     },
+     "position": {
+      "name": "Left Midfielder",
+      "displayName": "Left Midfielder",
+      "abbreviation": "LM"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "7",
+     "athlete": {
+      "id": "242614",
+      "displayName": "Luis Romo"
+     },
+     "position": {
+      "name": "Right Midfielder",
+      "displayName": "Right Midfielder",
+      "abbreviation": "RM"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "9",
+     "athlete": {
+      "id": "151850",
+      "displayName": "Ángel Sepúlveda"
+     },
+     "position": {
+      "name": "Forward",
+      "displayName": "Forward",
+      "abbreviation": "F"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "10",
+     "athlete": {
+      "id": "260173",
+      "displayName": "Efrain Álvarez"
+     },
+     "position": {
+      "name": "Center Left Forward",
+      "displayName": "Center Left Forward",
+      "abbreviation": "CF-L"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "25",
+     "athlete": {
+      "id": "194308",
+      "displayName": "Roberto Alvarado"
+     },
+     "position": {
+      "name": "Center Right Forward",
+      "displayName": "Center Right Forward",
+      "abbreviation": "CF-R"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "30",
+     "athlete": {
+      "id": "118717",
+      "displayName": "Santiago Sandoval"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "57",
+     "athlete": {
+      "id": "260311",
+      "displayName": "Jesús Hernández"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "24",
+     "athlete": {
+      "id": "3313",
+      "displayName": "Miguel Gómez"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "19",
+     "athlete": {
+      "id": "276398",
+      "displayName": "Kevin Castañeda"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "13",
+     "athlete": {
+      "id": "194182",
+      "displayName": "Óscar Whalley"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "11",
+     "athlete": {
+      "id": "303577",
+      "displayName": "Brian Gutiérrez"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "18",
+     "athlete": {
+      "id": "96526",
+      "displayName": "Jonathan Pérez"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "23",
+     "athlete": {
+      "id": "133111",
+      "displayName": "Daniel Aguirre"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "33",
+     "athlete": {
+      "id": "277191",
+      "displayName": "Jordan Carillo"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "56",
+     "athlete": {
+      "id": "361206",
+      "displayName": "Angel Chávez"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    }
+   ]
+  },
+  {
+   "homeAway": "away",
+   "formation": "4-2-3-1",
+   "roster": [
+    {
+     "starter": true,
+     "jersey": "1",
+     "athlete": {
+      "id": "224752",
+      "displayName": "Andrés Gudiño"
+     },
+     "position": {
+      "name": "Goalkeeper",
+      "displayName": "Goalkeeper",
+      "abbreviation": "G"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "5",
+     "athlete": {
+      "id": "318342",
+      "displayName": "Jesús Orozco"
+     },
+     "position": {
+      "name": "Center Left Defender",
+      "displayName": "Center Left Defender",
+      "abbreviation": "CD-L"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "4",
+     "athlete": {
+      "id": "270229",
+      "displayName": "Willer Ditta"
+     },
+     "position": {
+      "name": "Center Right Defender",
+      "displayName": "Center Right Defender",
+      "abbreviation": "CD-R"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "29",
+     "athlete": {
+      "id": "257640",
+      "displayName": "Rodolfo Rotondi"
+     },
+     "position": {
+      "name": "Left Back",
+      "displayName": "Left Back",
+      "abbreviation": "LB"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "2",
+     "athlete": {
+      "id": "215785",
+      "displayName": "Alan Mozo"
+     },
+     "position": {
+      "name": "Right Back",
+      "displayName": "Right Back",
+      "abbreviation": "RB"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "8",
+     "athlete": {
+      "id": "219001",
+      "displayName": "Agustín Palavecino"
+     },
+     "position": {
+      "name": "Attacking Midfielder",
+      "displayName": "Attacking Midfielder",
+      "abbreviation": "AM"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "6",
+     "athlete": {
+      "id": "276942",
+      "displayName": "Érik Lira"
+     },
+     "position": {
+      "name": "Left Midfielder",
+      "displayName": "Left Midfielder",
+      "abbreviation": "LM"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": true,
+     "jersey": "10",
+     "athlete": {
+      "id": "336641",
+      "displayName": "Andres Montaño"
+     },
+     "position": {
+      "name": "Right Midfielder",
+      "displayName": "Right Midfielder",
+      "abbreviation": "RM"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "7",
+     "athlete": {
+      "id": "207549",
+      "displayName": "Nicolás Ibáñez"
+     },
+     "position": {
+      "name": "Forward",
+      "displayName": "Forward",
+      "abbreviation": "F"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "20",
+     "athlete": {
+      "id": "277270",
+      "displayName": "José Paradela"
+     },
+     "position": {
+      "name": "Attacking Midfielder Left",
+      "displayName": "Attacking Midfielder Left",
+      "abbreviation": "AM-L"
+     },
+     "subbedIn": false,
+     "subbedOut": true
+    },
+    {
+     "starter": true,
+     "jersey": "19",
+     "athlete": {
+      "id": "239990",
+      "displayName": "Carlos Rodríguez"
+     },
+     "position": {
+      "name": "Attacking Midfielder Right",
+      "displayName": "Attacking Midfielder Right",
+      "abbreviation": "AM-R"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "16",
+     "athlete": {
+      "id": "285862",
+      "displayName": "Ángel Márquez"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "23",
+     "athlete": {
+      "id": "266587",
+      "displayName": "Kevin Mier"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "21",
+     "athlete": {
+      "id": "115447",
+      "displayName": "Gabriel Fernandez"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "33",
+     "athlete": {
+      "id": "192166",
+      "displayName": "Gonzalo Piovi"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "11",
+     "athlete": {
+      "id": "228300",
+      "displayName": "Osinachi Ebere"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "14",
+     "athlete": {
+      "id": "215512",
+      "displayName": "Juan José Calero"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "17",
+     "athlete": {
+      "id": "291186",
+      "displayName": "Amaury García"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "18",
+     "athlete": {
+      "id": "303844",
+      "displayName": "Luka Romero"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "12",
+     "athlete": {
+      "id": "304424",
+      "displayName": "Alán Montes"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": false,
+     "subbedOut": false
+    },
+    {
+     "starter": false,
+     "jersey": "3",
+     "athlete": {
+      "id": "136124",
+      "displayName": "Omar Campos"
+     },
+     "position": {
+      "name": "Substitute",
+      "displayName": "Substitute",
+      "abbreviation": "SUB"
+     },
+     "subbedIn": true,
+     "subbedOut": false
+    }
+   ]
+  }
+ ],
+ "keyEvents": [
+  {
+   "id": "56465599",
+   "type": {
+    "id": "80",
+    "text": "Kickoff",
+    "type": "kickoff"
+   },
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 0,
+    "displayValue": ""
+   },
+   "shootout": false
+  },
+  {
+   "id": "56465795",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Guadalajara. Brian Gutiérrez replaces Luis Romo because of an injury.",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 873,
+    "displayValue": "15'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "303577",
+      "displayName": "Brian Gutiérrez"
+     }
+    },
+    {
+     "athlete": {
+      "id": "242614",
+      "displayName": "Luis Romo"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56465992",
+   "type": {
+    "id": "94",
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "Diego Campillo (Guadalajara) is shown the yellow card for a bad foul.",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 1717,
+    "displayValue": "29'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "290889",
+      "displayName": "Diego Campillo"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56466001",
+   "type": {
+    "id": "94",
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "Agustín Palavecino (Cruz Azul) is shown the yellow card for a bad foul.",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 1755,
+    "displayValue": "30'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "219001",
+      "displayName": "Agustín Palavecino"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56466116",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "text": "Delay in match because of an injury Érik Lira (Cruz Azul).",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 2230,
+    "displayValue": "38'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56466117",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 2230,
+    "displayValue": "38'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56466119",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "text": "Delay over. They are ready to continue.",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 2310,
+    "displayValue": "39'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56466122",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 2310,
+    "displayValue": "39'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56466243",
+   "type": {
+    "id": "81",
+    "text": "Halftime",
+    "type": "halftime"
+   },
+   "text": "First Half ends, Guadalajara 0, Cruz Azul 0.",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 2700,
+    "displayValue": "45'+4'"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56466288",
+   "type": {
+    "id": "82",
+    "text": "Start 2nd Half",
+    "type": "start-2nd-half"
+   },
+   "text": "Second Half begins Guadalajara 0, Cruz Azul 0.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 2700,
+    "displayValue": "45'"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56466335",
+   "type": {
+    "id": "70",
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "Goal! Guadalajara 1, Cruz Azul 0. José Castillo Pérez (Guadalajara) right footed shot from the centre of the box to the bottom right corner. Assisted by Brian Gutiérrez with a through ball.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 2954,
+    "displayValue": "50'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "37249",
+      "displayName": "José Castillo"
+     }
+    },
+    {
+     "athlete": {
+      "id": "303577",
+      "displayName": "Brian Gutiérrez"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56466461",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Cruz Azul. Omar Campos replaces Nicolás Ibáñez.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3362,
+    "displayValue": "57'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "136124",
+      "displayName": "Omar Campos"
+     }
+    },
+    {
+     "athlete": {
+      "id": "207549",
+      "displayName": "Nicolás Ibáñez"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56466460",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Cruz Azul. Gabriel Fernández replaces Andrés Montaño.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3384,
+    "displayValue": "57'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "115447",
+      "displayName": "Gabriel Fernandez"
+     }
+    },
+    {
+     "athlete": {
+      "id": "336641",
+      "displayName": "Andres Montaño"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56466469",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "text": "Delay in match because of an injury Andrés Gudiño (Cruz Azul).",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3457,
+    "displayValue": "58'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56466470",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3457,
+    "displayValue": "58'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56466474",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "text": "Delay over. They are ready to continue.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3503,
+    "displayValue": "59'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56466475",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3503,
+    "displayValue": "59'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56466616",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Cruz Azul. Jeremy Márquez replaces Carlos Rotondi because of an injury.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 3971,
+    "displayValue": "67'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "285862",
+      "displayName": "Ángel Márquez"
+     }
+    },
+    {
+     "athlete": {
+      "id": "257640",
+      "displayName": "Rodolfo Rotondi"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56466679",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Guadalajara. Santiago Sandoval replaces Ricardo Marín.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4287,
+    "displayValue": "72'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "118717",
+      "displayName": "Santiago Sandoval"
+     }
+    },
+    {
+     "athlete": {
+      "id": "228352",
+      "displayName": "Ricardo Marín"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56466797",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "text": "Delay in match because of an injury Jesús Orozco (Cruz Azul).",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4678,
+    "displayValue": "78'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56466799",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4678,
+    "displayValue": "78'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56466798",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "text": "Delay over. They are ready to continue.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4687,
+    "displayValue": "79'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56466800",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4687,
+    "displayValue": "79'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56466806",
+   "type": {
+    "id": "94",
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "Bryan González (Guadalajara) is shown the yellow card.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4731,
+    "displayValue": "79'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "297284",
+      "displayName": "Bryan González"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56466807",
+   "type": {
+    "id": "94",
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "Alan Mozo (Cruz Azul) is shown the yellow card.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4735,
+    "displayValue": "79'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "215785",
+      "displayName": "Alan Mozo"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56466864",
+   "type": {
+    "id": "94",
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "Christian Ebere (Cruz Azul) is shown the yellow card.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4750,
+    "displayValue": "80'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "228300",
+      "displayName": "Osinachi Ebere"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56466825",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Guadalajara. Daniel Aguirre replaces Luis Gabriel Rey.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4842,
+    "displayValue": "81'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "133111",
+      "displayName": "Daniel Aguirre"
+     }
+    },
+    {
+     "athlete": {
+      "id": "147715",
+      "displayName": "Luis Gabriel Rey"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56466850",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Guadalajara. Kevin Castañeda replaces Efraín Álvarez.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4846,
+    "displayValue": "81'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "276398",
+      "displayName": "Kevin Castañeda"
+     }
+    },
+    {
+     "athlete": {
+      "id": "260173",
+      "displayName": "Efrain Álvarez"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56466851",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Guadalajara. Jesús Hernández replaces Ángel Sepúlveda.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 4852,
+    "displayValue": "81'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "260311",
+      "displayName": "Jesús Hernández"
+     }
+    },
+    {
+     "athlete": {
+      "id": "151850",
+      "displayName": "Ángel Sepúlveda"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56467026",
+   "type": {
+    "id": "83",
+    "text": "End Regular Time",
+    "type": "end-regular-time"
+   },
+   "text": "Second Half ends, Guadalajara 1, Cruz Azul 0.",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "value": 5400,
+    "displayValue": "90'+4'"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56467029",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Cruz Azul. Luka Romero replaces Alan Mozo.",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "value": 5400,
+    "displayValue": "90'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "303844",
+      "displayName": "Luka Romero"
+     }
+    },
+    {
+     "athlete": {
+      "id": "215785",
+      "displayName": "Alan Mozo"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56467030",
+   "type": {
+    "id": "84",
+    "text": "Start Extra Time",
+    "type": "start-extra-time"
+   },
+   "text": "First Half Extra Time begins Guadalajara 1, Cruz Azul 0.",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "value": 5400,
+    "displayValue": "90'"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56467080",
+   "type": {
+    "id": "70",
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "Goal! Guadalajara 1, Cruz Azul 1. José Paradela (Cruz Azul) left footed shot from very close range to the bottom left corner. Assisted by Gabriel Fernández with a cross following a fast break.",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "value": 5524,
+    "displayValue": "93'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "277270",
+      "displayName": "José Paradela"
+     }
+    },
+    {
+     "athlete": {
+      "id": "115447",
+      "displayName": "Gabriel Fernandez"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56467098",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Guadalajara. Jordán Carrillo replaces Bryan González.",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "value": 5646,
+    "displayValue": "95'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "277191",
+      "displayName": "Jordan Carillo"
+     }
+    },
+    {
+     "athlete": {
+      "id": "297284",
+      "displayName": "Bryan González"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56467160",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Cruz Azul. Christian Ebere replaces José Paradela.",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "value": 5938,
+    "displayValue": "99'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "228300",
+      "displayName": "Osinachi Ebere"
+     }
+    },
+    {
+     "athlete": {
+      "id": "277270",
+      "displayName": "José Paradela"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56467191",
+   "type": {
+    "id": "76",
+    "text": "Substitution",
+    "type": "substitution"
+   },
+   "text": "Substitution, Cruz Azul. Gonzalo Piovi replaces Agustín Palavecino.",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "value": 5941,
+    "displayValue": "100'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "192166",
+      "displayName": "Gonzalo Piovi"
+     }
+    },
+    {
+     "athlete": {
+      "id": "219001",
+      "displayName": "Agustín Palavecino"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56467269",
+   "type": {
+    "id": "94",
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "Luka Romero (Cruz Azul) is shown the yellow card.",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "value": 6278,
+    "displayValue": "105'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "303844",
+      "displayName": "Luka Romero"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56467301",
+   "type": {
+    "id": "85",
+    "text": "Halftime Extra Time",
+    "type": "halftime-extra-time"
+   },
+   "text": "First Half Extra Time ends, Guadalajara 1, Cruz Azul 1.",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "value": 6300,
+    "displayValue": "105'+3'"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56467305",
+   "type": {
+    "id": "86",
+    "text": "Start 2nd Half Extra Time",
+    "type": "start-2nd-half-extra-time"
+   },
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "value": 6300,
+    "displayValue": "105'"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56467334",
+   "type": {
+    "id": "70",
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "Goal! Guadalajara 2, Cruz Azul 1. Roberto Alvarado (Guadalajara) left footed shot from the centre of the box to the bottom right corner. Assisted by Kevin Castañeda.",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "value": 6402,
+    "displayValue": "107'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "194308",
+      "displayName": "Roberto Alvarado"
+     }
+    },
+    {
+     "athlete": {
+      "id": "276398",
+      "displayName": "Kevin Castañeda"
+     }
+    }
+   ],
+   "shootout": false
+  },
+  {
+   "id": "56467436",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "text": "Delay in match because of an injury Brian Gutiérrez (Guadalajara).",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "value": 6869,
+    "displayValue": "115'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56467435",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "value": 6869,
+    "displayValue": "115'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56467440",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "text": "Delay over. They are ready to continue.",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "value": 6891,
+    "displayValue": "115'"
+   },
+   "team": {
+    "id": "219",
+    "displayName": "Guadalajara"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56467439",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "value": 6891,
+    "displayValue": "115'"
+   },
+   "team": {
+    "id": "218",
+    "displayName": "Cruz Azul"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56467517",
+   "type": {
+    "id": "87",
+    "text": "End Extra Time",
+    "type": "end-extra-time"
+   },
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "value": 7200,
+    "displayValue": "120'+1'"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56467518",
+   "type": {
+    "id": "88",
+    "text": "Start Shootout",
+    "type": "start-shootout"
+   },
+   "period": {
+    "number": 5
+   },
+   "clock": {
+    "value": 7200,
+    "displayValue": "120'"
+   },
+   "shootout": false
+  },
+  {
+   "id": "56467529",
+   "type": {
+    "id": "89",
+    "text": "End Match",
+    "type": "end-match"
+   },
+   "period": {
+    "number": 5
+   },
+   "clock": {
+    "value": 7200,
+    "displayValue": "120'"
+   },
+   "shootout": false
+  }
+ ],
+ "commentary": [
+  {},
+  {},
+  {
+   "play": {
+    "id": "56465609",
+    "type": {
+     "id": "117",
+     "text": "Shot Off Target",
+     "type": "shot-off-target"
+    },
+    "text": "Attempt missed. Efraín Álvarez (Guadalajara) left footed shot from outside the box is too high.",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 58,
+     "displayValue": "1'"
+    },
+    "team": {
+     "displayName": "Guadalajara"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Efrain Álvarez"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "shootout": [
+  {
+   "id": "219",
+   "team": "Guadalajara",
+   "shots": [
+    {
+     "id": "56467519",
+     "playerId": "118717",
+     "player": "Santiago Sandoval",
+     "shotNumber": 1,
+     "didScore": true
+    },
+    {
+     "id": "56467521",
+     "playerId": "194308",
+     "player": "Roberto Alvarado",
+     "shotNumber": 2,
+     "didScore": false
+    },
+    {
+     "id": "56467523",
+     "playerId": "276398",
+     "player": "Kevin Castañeda",
+     "shotNumber": 3,
+     "didScore": true
+    },
+    {
+     "id": "56467525",
+     "playerId": "303577",
+     "player": "Brian Gutiérrez",
+     "shotNumber": 4,
+     "didScore": true
+    },
+    {
+     "id": "56467527",
+     "playerId": "277191",
+     "player": "Jordan Carillo",
+     "shotNumber": 5,
+     "didScore": true
+    }
+   ]
+  },
+  {
+   "id": "218",
+   "team": "Cruz Azul",
+   "shots": [
+    {
+     "id": "56467520",
+     "playerId": "239990",
+     "player": "Carlos Rodríguez",
+     "shotNumber": 1,
+     "didScore": true
+    },
+    {
+     "id": "56467522",
+     "playerId": "192166",
+     "player": "Gonzalo Piovi",
+     "shotNumber": 2,
+     "didScore": true
+    },
+    {
+     "id": "56467524",
+     "playerId": "270229",
+     "player": "Willer Ditta",
+     "shotNumber": 3,
+     "didScore": true
+    },
+    {
+     "id": "56467526",
+     "playerId": "115447",
+     "player": "Gabriel Fernandez",
+     "shotNumber": 4,
+     "didScore": true
+    },
+    {
+     "id": "56467528",
+     "playerId": "228300",
+     "player": "Osinachi Ebere",
+     "shotNumber": 5,
+     "didScore": true
+    }
+   ]
+  }
+ ]
+}
