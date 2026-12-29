@@ -5,7 +5,7 @@ import { Header } from './components/Header.tsx';
 import { InstallDialog } from './components/InstallDialog.tsx';
 import { DemoContext } from './lib/api.ts';
 import { type Tab, useRoute } from './lib/route.ts';
-import { applyBigText, KEYS, useStored } from './lib/settings.ts';
+import { applyBigText, KEYS, useDarkMode, useStored } from './lib/settings.ts';
 import { MatchScreen } from './screens/MatchScreen.tsx';
 import { RoundsScreen } from './screens/RoundsScreen.tsx';
 import { TableScreen } from './screens/TableScreen.tsx';
@@ -21,6 +21,7 @@ export function App() {
   const route = useRoute();
   const [favorite, setFavorite] = useStored(KEYS.favorite);
   const [bigText, setBigText] = useStored(KEYS.bigText);
+  const [dark, toggleDark] = useDarkMode();
   const [demoStart, setDemoStart] = useStored(KEYS.demoStart);
   const [dialog, setDialog] = useState<'favorite' | 'install' | null>(null);
   const lastTab = useRef<Tab>('hoy');
@@ -34,7 +35,10 @@ export function App() {
   }, [route.tab, route.matchId]);
 
   const toggleDemo = () => {
-    setDemoStart(isDemo ? null : String(Date.now()));
+    const change = () => setDemoStart(isDemo ? null : String(Date.now()));
+    // Primero se sale de la pantalla actual: un partido simulado no existe en los datos reales.
+    if (route.tab === 'hoy') change();
+    else window.addEventListener('hashchange', change, { once: true });
     window.location.hash = '#/hoy';
     window.scrollTo(0, 0);
   };
@@ -44,9 +48,11 @@ export function App() {
       <Header
         hasFavorite={favorite !== null}
         bigText={bigText === '1'}
+        dark={dark}
         isDemo={isDemo}
         onFavorite={() => setDialog('favorite')}
         onBigText={() => setBigText(bigText === '1' ? null : '1')}
+        onDark={toggleDark}
         onExitDemo={toggleDemo}
       />
 
@@ -68,7 +74,7 @@ export function App() {
 
       <nav
         aria-label="Secciones"
-        className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-slate-300 bg-white pb-[env(safe-area-inset-bottom)]"
+        className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-line bg-card pb-[env(safe-area-inset-bottom)]"
       >
         <ul className="mx-auto grid max-w-2xl grid-cols-3">
           {TABS.map(({ id, label, Icon }) => {
@@ -79,7 +85,7 @@ export function App() {
                   href={`#/${id}`}
                   aria-current={active ? 'page' : undefined}
                   className={`flex h-full min-h-18 flex-col items-center justify-center gap-0.5 border-t-4 px-1 py-1.5 text-center leading-tight font-bold ${
-                    active ? 'border-blue-700 bg-blue-50 text-blue-800' : 'border-transparent text-slate-700'
+                    active ? 'border-action bg-info text-accent' : 'border-transparent text-muted'
                   }`}
                 >
                   <Icon aria-hidden size={28} strokeWidth={2.4} />

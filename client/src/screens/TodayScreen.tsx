@@ -3,7 +3,7 @@ import type { TodayData } from '../../../shared/types.ts';
 import { Freshness, LoadState } from '../components/Freshness.tsx';
 import { MatchCard } from '../components/MatchCard.tsx';
 import { useLiveData, useNow } from '../lib/api.ts';
-import { daysFromToday, isLive, sortForToday } from '../lib/format.ts';
+import { daysFromToday, groupForToday, isLive, sortForToday } from '../lib/format.ts';
 
 interface Props {
   favorite: string | null;
@@ -21,6 +21,7 @@ export function TodayScreen({ favorite, isDemo, onToggleDemo, onInstall }: Props
   const today = live.data?.matches.filter(
     (match) => isLive(match) || daysFromToday(Date.parse(match.kickoff), now) === 0,
   );
+  const { featured, groups } = groupForToday(today ?? [], favorite);
   const next = live.data?.next;
   const liveCount = today?.filter(isLive).length ?? 0;
 
@@ -31,22 +32,30 @@ export function TodayScreen({ favorite, isDemo, onToggleDemo, onInstall }: Props
       {!today && <LoadState live={live} />}
 
       {today?.length === 0 && (
-        <div className="rounded-2xl border-2 border-slate-300 bg-white p-4">
+        <div className="rounded-2xl border-2 border-line bg-card p-4">
           <p className="text-lg font-bold">Hoy no hay partidos.</p>
           <p className="mt-1">
             {next ? 'Aquí abajo están los próximos.' : 'Todavía no se publican los próximos partidos.'}
           </p>
         </div>
       )}
-      {today && sortForToday(today, favorite).map((match) => (
+      {featured.map((match) => (
         <MatchCard key={match.id} match={match} favorite={favorite} now={now} />
+      ))}
+      {groups.map(({ title, matches }) => (
+        <section key={title} className="space-y-4">
+          <h2 className="pt-2 text-xl font-extrabold">{title}</h2>
+          {matches.map((match) => (
+            <MatchCard key={match.id} match={match} favorite={favorite} now={now} />
+          ))}
+        </section>
       ))}
 
       {today?.length === 0 && next && (
         <section className="space-y-4">
           <h2 className="pt-2 text-xl font-extrabold">
             Próximos: {next.label}
-            <span className="block text-base font-normal text-slate-700">{next.tournament}</span>
+            <span className="block text-base font-normal text-muted">{next.tournament}</span>
           </h2>
           {sortForToday(next.matches, favorite).map((match) => (
             <MatchCard key={match.id} match={match} favorite={favorite} now={now} />
@@ -54,12 +63,12 @@ export function TodayScreen({ favorite, isDemo, onToggleDemo, onInstall }: Props
         </section>
       )}
 
-      <section aria-label="Más opciones" className="space-y-3 border-t-2 border-slate-300 pt-5">
+      <section aria-label="Más opciones" className="space-y-3 border-t-2 border-line pt-5">
         {!isInstalled() && (
           <button
             type="button"
             onClick={onInstall}
-            className="flex min-h-14 w-full items-center gap-3 rounded-xl border-2 border-slate-400 bg-white px-4 text-left font-bold"
+            className="flex min-h-14 w-full items-center gap-3 rounded-xl border-2 border-line-strong bg-card px-4 text-left font-bold"
           >
             <Smartphone aria-hidden size={26} className="shrink-0" /> Poner en mi pantalla de inicio
           </button>
@@ -67,7 +76,7 @@ export function TodayScreen({ favorite, isDemo, onToggleDemo, onInstall }: Props
         <button
           type="button"
           onClick={onToggleDemo}
-          className="flex min-h-14 w-full items-center gap-3 rounded-xl border-2 border-slate-400 bg-white px-4 text-left font-bold"
+          className="flex min-h-14 w-full items-center gap-3 rounded-xl border-2 border-line-strong bg-card px-4 text-left font-bold"
         >
           <Play aria-hidden size={26} className="shrink-0" />
           {isDemo ? 'Salir del Modo Demo' : 'Modo Demo: ver un partido de ejemplo'}

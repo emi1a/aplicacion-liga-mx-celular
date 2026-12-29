@@ -10,21 +10,21 @@ const Booking = ({ color }: { color: string }) => (
 function describe(event: MatchEvent): { title: string; border: string; icon: ReactNode } {
   switch (event.kind) {
     case 'goal':
-      return { title: '¡Gol!', border: 'border-green-600', icon: <Goal aria-hidden size={28} className="text-green-700" /> };
+      return { title: '¡Gol!', border: 'border-good', icon: <Goal aria-hidden size={28} className="text-good" /> };
     case 'substitution':
       return { title: 'Cambio', border: 'border-blue-500', icon: null };
     case 'yellow':
       return { title: 'Tarjeta Amarilla', border: 'border-yellow-400', icon: <Booking color="bg-yellow-400" /> };
     case 'red':
-      return { title: 'Tarjeta Roja', border: 'border-red-600', icon: <Booking color="bg-red-600" /> };
+      return { title: 'Tarjeta Roja', border: 'border-bad', icon: <Booking color="bg-red-600" /> };
     case 'var':
-      return { title: 'Revisión del VAR', border: 'border-violet-500', icon: <MonitorPlay aria-hidden size={28} className="text-violet-700" /> };
+      return { title: 'Revisión del VAR', border: 'border-violet-500', icon: <MonitorPlay aria-hidden size={28} className="text-review" /> };
     case 'penalty-missed':
-      return { title: 'Penal fallado', border: 'border-slate-500', icon: <CircleX aria-hidden size={28} className="text-slate-700" /> };
+      return { title: 'Penal fallado', border: 'border-slate-500', icon: <CircleX aria-hidden size={28} className="text-muted" /> };
     case 'shootout':
       return event.scored
-        ? { title: 'Penal anotado', border: 'border-green-600', icon: <Goal aria-hidden size={28} className="text-green-700" /> }
-        : { title: 'Penal fallado', border: 'border-red-600', icon: <CircleX aria-hidden size={28} className="text-red-700" /> };
+        ? { title: 'Penal anotado', border: 'border-good', icon: <Goal aria-hidden size={28} className="text-good" /> }
+        : { title: 'Penal fallado', border: 'border-bad', icon: <CircleX aria-hidden size={28} className="text-bad" /> };
     case 'period':
       return { title: event.detail ?? '', border: '', icon: null };
   }
@@ -34,7 +34,7 @@ function EventCard({ event, detail }: { event: MatchEvent; detail: MatchDetail }
   const { title, border, icon } = describe(event);
   if (event.kind === 'period') {
     return (
-      <li className="flex items-center justify-center gap-2 rounded-xl bg-slate-200 px-3 py-3 text-center font-bold">
+      <li className="flex items-center justify-center gap-2 rounded-xl bg-soft px-3 py-3 text-center font-bold">
         <Clock aria-hidden size={22} className="shrink-0" /> {title}
       </li>
     );
@@ -42,23 +42,23 @@ function EventCard({ event, detail }: { event: MatchEvent; detail: MatchDetail }
 
   const team = event.side && detail.match[event.side].team;
   return (
-    <li className={`rounded-2xl border-2 border-l-8 bg-white p-4 ${border}`}>
+    <li className={`rounded-2xl border-2 border-l-8 bg-card p-4 ${border}`}>
       <div className="flex items-center gap-2">
         {icon}
         <h3 className="mr-auto text-lg leading-tight font-extrabold">{title}</h3>
         {event.minute && (
-          <span className="shrink-0 rounded-lg bg-slate-900 px-2.5 py-1 font-bold text-white">Min {event.minute}'</span>
+          <span className="shrink-0 rounded-lg bg-badge px-2.5 py-1 font-bold text-white">Min {event.minute}'</span>
         )}
       </div>
 
       {event.kind === 'substitution' ? (
         <div className="mt-3 space-y-2">
-          <p className="flex items-center gap-2 rounded-xl bg-green-100 px-3 py-2 text-green-950">
-            <ArrowUp aria-hidden size={26} strokeWidth={3} className="shrink-0 text-green-700" />
+          <p className="flex items-center gap-2 rounded-xl bg-good-soft px-3 py-2 text-on-good-soft">
+            <ArrowUp aria-hidden size={26} strokeWidth={3} className="shrink-0 text-good" />
             <span><strong>ENTRA:</strong> {event.playerIn ?? 'Por confirmar'}</span>
           </p>
-          <p className="flex items-center gap-2 rounded-xl bg-red-100 px-3 py-2 text-red-950">
-            <ArrowDown aria-hidden size={26} strokeWidth={3} className="shrink-0 text-red-700" />
+          <p className="flex items-center gap-2 rounded-xl bg-bad-soft px-3 py-2 text-on-bad-soft">
+            <ArrowDown aria-hidden size={26} strokeWidth={3} className="shrink-0 text-bad" />
             <span><strong>SALE:</strong> {event.playerOut ?? 'Por confirmar'}</span>
           </p>
         </div>
@@ -71,7 +71,7 @@ function EventCard({ event, detail }: { event: MatchEvent; detail: MatchDetail }
       )}
 
       {team && (
-        <p className="mt-3 flex items-center gap-2 text-slate-700">
+        <p className="mt-3 flex items-center gap-2 text-muted">
           <Crest team={team} size={26} />
           {event.detail === 'Autogol' ? `Gol a favor de ${team.name}` : team.name}
         </p>
@@ -89,7 +89,7 @@ export function EventList({ detail }: { detail: MatchDetail }) {
   if (detail.events.length === 0) {
     const waiting = detail.match.status === 'scheduled';
     return (
-      <div className="rounded-2xl border-2 border-slate-300 bg-white p-5 text-center">
+      <div className="rounded-2xl border-2 border-line bg-card p-5 text-center">
         <p className="text-lg font-bold">{waiting ? 'El partido todavía no empieza' : 'Aún no hay jugadas para mostrar'}</p>
         <p className="mt-1">Aquí verás los goles, cambios y tarjetas.</p>
       </div>
@@ -97,7 +97,7 @@ export function EventList({ detail }: { detail: MatchDetail }) {
   }
   return (
     <section>
-      <h2 className="mb-3 text-slate-700">Lo más reciente aparece primero.</h2>
+      <h2 className="mb-3 text-muted">Lo más reciente aparece primero.</h2>
       <ol className="space-y-3">
         {detail.events.toReversed().map((event) => (
           <EventCard key={event.id} event={event} detail={detail} />

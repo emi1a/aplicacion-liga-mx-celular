@@ -7,7 +7,7 @@ import { DemoContext, useLiveData, useNow } from '../lib/api.ts';
 import { formatDay, sortForToday } from '../lib/format.ts';
 
 const STEP =
-  'flex min-h-14 items-center justify-center gap-1 rounded-xl bg-blue-700 px-3 text-lg font-bold text-white disabled:bg-slate-200 disabled:text-slate-600';
+  'flex min-h-14 items-center justify-center gap-1 rounded-xl bg-action px-3 text-lg font-bold text-on-action disabled:bg-soft disabled:text-muted';
 
 // Al volver del detalle de un partido se conserva la jornada que se estaba viendo.
 let remembered: { demo: boolean; id: string } | null = null;
@@ -36,10 +36,10 @@ export function RoundsScreen({ favorite }: { favorite: string | null }) {
   const days = Map.groupBy(live.data?.matches ?? [], (match) => new Date(match.kickoff).toDateString());
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border-2 border-slate-300 bg-white p-4">
+      <div className="rounded-2xl border-2 border-line bg-card p-4">
         <div aria-live="polite" className="mb-3 text-center">
           <h1 className="text-2xl leading-tight font-extrabold">{selected.label}</h1>
-          <p className="text-slate-700">{selected.tournament}</p>
+          <p className="text-muted">{selected.tournament}</p>
         </div>
         <div className="grid grid-cols-2 gap-3">
           <button type="button" className={STEP} disabled={index === 0} onClick={() => go(rounds[index - 1]?.id)}>
@@ -58,7 +58,7 @@ export function RoundsScreen({ favorite }: { favorite: string | null }) {
           <button
             type="button"
             onClick={() => go(list.data?.currentId ?? undefined)}
-            className="mt-3 min-h-13 w-full rounded-xl border-2 border-blue-700 font-bold text-blue-900"
+            className="mt-3 min-h-13 w-full rounded-xl border-2 border-action font-bold text-accent"
           >
             Ir a la jornada actual
           </button>

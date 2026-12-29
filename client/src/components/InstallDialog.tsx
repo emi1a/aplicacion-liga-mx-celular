@@ -2,12 +2,12 @@ import { Dialog } from './Dialog.tsx';
 
 function Steps({ title, steps }: { title: string; steps: string[] }) {
   return (
-    <section className="rounded-xl border-2 border-slate-300 p-4">
+    <section className="rounded-xl border-2 border-line p-4">
       <h3 className="mb-3 text-lg font-extrabold">{title}</h3>
       <ol className="space-y-3">
         {steps.map((step, index) => (
           <li key={step} className="flex gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-700 font-extrabold text-white">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-action font-extrabold text-on-action">
               {index + 1}
             </span>
             <span className="self-center">{step}</span>

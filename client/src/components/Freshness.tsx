@@ -9,21 +9,21 @@ export function Freshness({ live }: { live: LiveData<unknown> }) {
   return (
     <div>
       <div className="flex items-center gap-3">
-        <p className="mr-auto leading-tight text-slate-700">
+        <p className="mr-auto leading-tight text-muted">
           {live.updatedAt === null ? 'Cargando…' : `Actualizado ${formatAge(now - live.updatedAt)}`}
         </p>
         <button
           type="button"
           onClick={live.refresh}
           disabled={live.loading}
-          className="flex min-h-13 shrink-0 items-center gap-2 rounded-xl bg-blue-700 px-4 font-bold text-white active:bg-blue-900"
+          className="flex min-h-13 shrink-0 items-center gap-2 rounded-xl bg-action px-4 font-bold text-on-action active:bg-action-active"
         >
           <RefreshCw aria-hidden size={22} className={live.loading ? 'animate-spin' : ''} />
           Actualizar
         </button>
       </div>
       {trouble && live.data !== null && (
-        <p role="status" className="mt-3 rounded-xl border-2 border-amber-500 bg-amber-50 p-3 font-bold">
+        <p role="status" className="mt-3 rounded-xl border-2 border-amber-500 bg-warn p-3 font-bold">
           No pudimos actualizar. Estos son los últimos datos que tenemos.
         </p>
       )}
@@ -35,21 +35,21 @@ export function Freshness({ live }: { live: LiveData<unknown> }) {
 export function LoadState({ live }: { live: LiveData<unknown> }) {
   if (!live.failed) {
     return (
-      <p role="status" className="flex items-center justify-center gap-3 py-12 text-lg font-bold text-slate-700">
+      <p role="status" className="flex items-center justify-center gap-3 py-12 text-lg font-bold text-muted">
         <RefreshCw aria-hidden size={26} className="animate-spin" /> Cargando…
       </p>
     );
   }
   return (
-    <div role="alert" className="rounded-2xl border-2 border-slate-300 bg-white p-5 text-center">
-      <WifiOff aria-hidden size={40} className="mx-auto mb-2 text-slate-600" />
+    <div role="alert" className="rounded-2xl border-2 border-line bg-card p-5 text-center">
+      <WifiOff aria-hidden size={40} className="mx-auto mb-2 text-muted" />
       <p className="text-lg font-bold">No pudimos traer la información</p>
       <p className="mt-1">Revisa tu conexión a internet e inténtalo otra vez.</p>
       <button
         type="button"
         onClick={live.refresh}
         disabled={live.loading}
-        className="mt-4 min-h-14 w-full rounded-xl bg-blue-700 text-lg font-bold text-white"
+        className="mt-4 min-h-14 w-full rounded-xl bg-action text-lg font-bold text-on-action"
       >
         {live.loading ? 'Cargando…' : 'Intentar de nuevo'}
       </button>

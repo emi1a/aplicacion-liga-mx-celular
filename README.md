@@ -36,6 +36,15 @@ Abre <http://localhost:3000>. Para usar otro puerto, copia `.env.example` como `
 
 Con la dirección `http://` de tu Wi-Fi se crea un acceso directo, pero los navegadores solo permiten la instalación completa y el Service Worker con **HTTPS**. Para usarla fuera de casa y sin depender de tu computadora, publícala en cualquier servicio que ejecute Node.js (compilar: `npm install && npm run build`; iniciar: `npm start`; respeta la variable `PORT`).
 
+## Comodidades
+
+- **Modo oscuro:** botón de luna o sol en la cabecera. Mientras nadie lo toque, sigue la preferencia del teléfono.
+- **Mi equipo:** su partido va hasta arriba en *Hoy* mientras no termine, y la *Tabla* empieza con su lugar, puntos y zona.
+- **Aviso de gol:** aparece 12 segundos si el marcador sube mientras se ve el partido. La vibración se apaga al final de esa pantalla; en iPhone no existe porque Safari no la permite.
+- **Compartir marcador:** abre el menú de compartir del teléfono, que los navegadores solo ofrecen con HTTPS. Con `http://` abre WhatsApp directamente.
+
+Las preferencias se guardan en el teléfono. Los colores de ambos modos están en `client/src/index.css`.
+
 ## Modo Demo
 
 Al final de la pestaña **En Vivo / Hoy** está *Modo Demo*. Simula un América vs Chivas en el que cada minuto dura 4 segundos, un Tigres vs Monterrey con alineación ya publicada y un partido futuro sin alineación. Los jugadores son inventados.

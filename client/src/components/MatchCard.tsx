@@ -25,12 +25,12 @@ export function MatchCard({ match, favorite, now }: { match: Match; favorite: st
   const context = [match.leg, match.venue].filter(Boolean).join(' • ');
   return (
     <article
-      className={`rounded-2xl bg-white p-4 ${
-        highlighted ? 'border-4 border-amber-500' : 'border-2 border-slate-300'
+      className={`rounded-2xl bg-card p-4 ${
+        highlighted ? 'border-4 border-amber-500' : 'border-2 border-line'
       }`}
     >
       {highlighted && (
-        <p className="mb-2 flex items-center gap-1.5 font-extrabold text-amber-800">
+        <p className="mb-2 flex items-center gap-1.5 font-extrabold text-star">
           <Star aria-hidden size={20} fill="currentColor" /> Tu equipo
         </p>
       )}
@@ -39,12 +39,12 @@ export function MatchCard({ match, favorite, now }: { match: Match; favorite: st
         <TeamRow side={match.home} />
         <TeamRow side={match.away} />
       </div>
-      {match.home.penalties !== null && <p className="text-slate-700">Entre paréntesis, los penales.</p>}
-      {context && <p className="mt-1 text-slate-700">{context}</p>}
+      {match.home.penalties !== null && <p className="text-muted">Entre paréntesis, los penales.</p>}
+      {context && <p className="mt-1 text-muted">{context}</p>}
       <a
         href={matchHref(match.id)}
         aria-label={`Ver detalles, cambios y alineación de ${match.home.team.name} contra ${match.away.team.name}`}
-        className="mt-3 flex min-h-14 items-center justify-between gap-2 rounded-xl border-2 border-blue-700 bg-blue-50 px-4 py-2 leading-tight font-bold text-blue-900 active:bg-blue-200"
+        className="mt-3 flex min-h-14 items-center justify-between gap-2 rounded-xl border-2 border-action bg-info px-4 py-2 leading-tight font-bold text-accent active:bg-info-active"
       >
         Ver detalles, cambios y alineación
         <ArrowRight aria-hidden size={26} className="shrink-0" />

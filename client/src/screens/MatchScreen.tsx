@@ -1,13 +1,17 @@
-import { ArrowLeft } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowLeft, Share2 } from 'lucide-react';
+import { useContext, useState } from 'react';
 import type { Match, MatchDetail, MatchSide } from '../../../shared/types.ts';
 import { Crest } from '../components/Crest.tsx';
 import { EventList } from '../components/EventList.tsx';
 import { Freshness, LoadState } from '../components/Freshness.tsx';
+import { GoalAlert } from '../components/GoalAlert.tsx';
 import { Lineups } from '../components/Lineups.tsx';
 import { StatusPill } from '../components/StatusPill.tsx';
-import { useLiveData, useNow } from '../lib/api.ts';
+import { DemoContext, useLiveData, useNow } from '../lib/api.ts';
 import { hasScore } from '../lib/format.ts';
+import { canVibrate, vibrate } from '../lib/goals.ts';
+import { KEYS, useStored } from '../lib/settings.ts';
+import { share, shareText } from '../lib/share.ts';
 
 function ScoreTeam({ side }: { side: MatchSide }) {
   return (
@@ -21,7 +25,7 @@ function ScoreTeam({ side }: { side: MatchSide }) {
 function Scoreboard({ match, now }: { match: Match; now: number }) {
   const { home, away } = match;
   return (
-    <div className="sticky top-0 z-10 -mx-4 border-b-2 border-slate-300 bg-white px-4 py-3 text-center shadow-sm">
+    <div className="sticky top-0 z-10 -mx-4 border-b-2 border-line bg-card px-4 py-3 text-center shadow-sm">
       <StatusPill match={match} now={now} />
       <div className="mt-2 flex items-center gap-2">
         <ScoreTeam side={home} />
@@ -46,7 +50,32 @@ function MatchFacts({ match }: { match: Match }) {
       `Marcador global: ${home.team.name} ${home.aggregate} – ${away.aggregate} ${away.team.name}`,
   ].filter(Boolean);
   if (facts.length === 0) return null;
-  return <div className="text-slate-700">{facts.map((fact) => <p key={String(fact)}>{fact}</p>)}</div>;
+  return <div className="text-muted">{facts.map((fact) => <p key={String(fact)}>{fact}</p>)}</div>;
+}
+
+function VibrationSwitch({ enabled, onChange }: { enabled: boolean; onChange: (enabled: boolean) => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={enabled}
+      onClick={() => {
+        onChange(!enabled);
+        if (!enabled) vibrate();
+      }}
+      className="flex min-h-14 w-full items-center gap-3 rounded-xl border-2 border-line-strong bg-card px-4 py-2 text-left font-bold"
+    >
+      <span className="mr-auto">Vibrar cuando caiga un gol</span>
+      <span
+        aria-hidden
+        className={`shrink-0 rounded-lg border-2 px-3 py-1 ${
+          enabled ? 'border-live bg-live text-on-live' : 'border-line-strong bg-soft'
+        }`}
+      >
+        {enabled ? 'Sí' : 'No'}
+      </span>
+    </button>
+  );
 }
 
 type View = 'eventos' | 'alineaciones';
@@ -54,6 +83,9 @@ type View = 'eventos' | 'alineaciones';
 export function MatchScreen({ id, backTo }: { id: string; backTo: string }) {
   const live = useLiveData<MatchDetail>(`/api/matches/${encodeURIComponent(id)}`);
   const now = useNow(15_000);
+  const isDemo = useContext(DemoContext) !== null;
+  const [vibration, setVibration] = useStored(KEYS.vibrate);
+  const vibrates = vibration !== '0';
   const [chosen, setChosen] = useState<View | null>(null);
 
   const detail = live.data;
@@ -65,8 +97,8 @@ export function MatchScreen({ id, backTo }: { id: string; backTo: string }) {
       type="button"
       aria-pressed={view === value}
       onClick={() => setChosen(value)}
-      className={`min-h-14 flex-auto rounded-xl border-2 border-blue-700 px-2 font-bold whitespace-nowrap ${
-        view === value ? 'bg-blue-700 text-white' : 'bg-white text-blue-900'
+      className={`min-h-14 flex-auto rounded-xl border-2 border-action px-2 font-bold whitespace-nowrap ${
+        view === value ? 'bg-action text-on-action' : 'bg-card text-accent'
       }`}
     >
       {label}
@@ -75,22 +107,34 @@ export function MatchScreen({ id, backTo }: { id: string; backTo: string }) {
 
   return (
     <>
-      <a href={backTo} className="-mt-1 mb-2 inline-flex min-h-13 items-center gap-2 pr-4 text-lg font-bold text-blue-800">
+      <a href={backTo} className="-mt-1 mb-2 inline-flex min-h-13 items-center gap-2 pr-4 text-lg font-bold text-accent">
         <ArrowLeft aria-hidden size={28} /> Regresar
       </a>
       {!detail && <LoadState live={live} />}
       {detail && (
         <>
           <h1 className="sr-only">{detail.match.home.team.name} contra {detail.match.away.team.name}</h1>
+          <GoalAlert match={detail.match} vibrates={vibrates} />
           <Scoreboard match={detail.match} now={now} />
           <div className="mt-4 space-y-4">
             <Freshness live={live} />
             <MatchFacts match={detail.match} />
+            <button
+              type="button"
+              onClick={() => void share(shareText(detail.match, Date.now(), isDemo))}
+              className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border-2 border-action bg-info px-4 py-2 text-lg leading-tight font-bold text-accent active:bg-info-active"
+            >
+              <Share2 aria-hidden size={26} className="shrink-0" />
+              {hasScore(detail.match) ? 'Compartir marcador' : 'Compartir partido'}
+            </button>
             <div className="flex gap-3">
               {tab('eventos', 'Qué pasó')}
               {tab('alineaciones', 'Alineaciones')}
             </div>
             {view === 'eventos' ? <EventList detail={detail} /> : <Lineups detail={detail} />}
+            {canVibrate() && detail.match.status !== 'finished' && (
+              <VibrationSwitch enabled={vibrates} onChange={(enabled) => setVibration(enabled ? null : '0')} />
+            )}
           </div>
         </>
       )}

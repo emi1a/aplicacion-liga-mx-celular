@@ -12,6 +12,17 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Liga MX</title>
+    <script>
+      // El resto de la app carga después: sin esto, de noche habría un destello blanco al abrir.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('ligamx.tema');
+        } catch (error) {}
+        if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

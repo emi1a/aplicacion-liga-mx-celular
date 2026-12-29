@@ -17,7 +17,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
         <button
           type="button"
           onClick={() => window.location.replace('/')}
-          className="mt-6 min-h-14 w-full rounded-xl bg-blue-700 text-lg font-bold text-white"
+          className="mt-6 min-h-14 w-full rounded-xl bg-action text-lg font-bold text-on-action"
         >
           Volver a empezar
         </button>

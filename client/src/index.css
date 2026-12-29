@@ -11,12 +11,101 @@
   --text-score: 2.25rem;
   --text-score--line-height: 1;
   --animate-live: live 1.6s ease-in-out infinite;
+  --animate-goal: goal 0.35s ease-out;
+
+  /* Colores por función. El modo oscuro cambia estos valores, no las clases de cada componente. */
+  --color-page: #f8fafc;
+  --color-card: #ffffff;
+  --color-soft: #e2e8f0;
+  --color-ink: #0f172a;
+  --color-muted: #334155;
+  --color-line: #cbd5e1;
+  --color-line-strong: #94a3b8;
+  --color-divider: #e2e8f0;
+  --color-header: #0f172a;
+  --color-header-line: #0f172a;
+  --color-badge: #0f172a;
+  --color-strong: #0f172a;
+  --color-on-strong: #ffffff;
+  --color-action: #1d4ed8;
+  --color-action-active: #1e3a8a;
+  --color-on-action: #ffffff;
+  --color-accent: #1e3a8a;
+  --color-info: #eff6ff;
+  --color-info-active: #bfdbfe;
+  --color-upcoming: #dbeafe;
+  --color-on-upcoming: #1e3a8a;
+  --color-live: #15803d;
+  --color-on-live: #ffffff;
+  --color-good: #15803d;
+  --color-good-soft: #dcfce7;
+  --color-on-good-soft: #052e16;
+  --color-bad: #b91c1c;
+  --color-bad-soft: #fee2e2;
+  --color-on-bad-soft: #450a0a;
+  --color-review: #6d28d9;
+  --color-star: #92400e;
+  --color-warn: #fffbeb;
+  --color-zone-liguilla: #f0fdf4;
+  --color-zone-play-in: #fffbeb;
+  --color-crest: transparent;
+  --color-focus: #1d4ed8;
 
   @keyframes live {
     50% {
       opacity: 0.35;
     }
   }
+
+  @keyframes goal {
+    from {
+      transform: translateY(-100%);
+    }
+  }
+}
+
+html {
+  color-scheme: light;
+}
+
+html[data-theme='oscuro'] {
+  color-scheme: dark;
+  --color-page: #0f172a;
+  --color-card: #1e293b;
+  --color-soft: #334155;
+  --color-ink: #f8fafc;
+  --color-muted: #cbd5e1;
+  --color-line: #475569;
+  --color-line-strong: #94a3b8;
+  --color-divider: #475569;
+  --color-header: #020617;
+  --color-header-line: #475569;
+  --color-badge: #475569;
+  --color-strong: #f8fafc;
+  --color-on-strong: #0f172a;
+  --color-action: #93c5fd;
+  --color-action-active: #bfdbfe;
+  --color-on-action: #0f172a;
+  --color-accent: #bfdbfe;
+  --color-info: #1e3a5f;
+  --color-info-active: #1e40af;
+  --color-upcoming: #1e3a8a;
+  --color-on-upcoming: #dbeafe;
+  --color-live: #4ade80;
+  --color-on-live: #052e16;
+  --color-good: #4ade80;
+  --color-good-soft: #14532d;
+  --color-on-good-soft: #f0fdf4;
+  --color-bad: #fca5a5;
+  --color-bad-soft: #7f1d1d;
+  --color-on-bad-soft: #fef2f2;
+  --color-review: #c4b5fd;
+  --color-star: #fcd34d;
+  --color-warn: #422f0f;
+  --color-zone-liguilla: #163d33;
+  --color-zone-play-in: #45351c;
+  --color-crest: #e2e8f0;
+  --color-focus: #93c5fd;
 }
 
 html {
@@ -30,8 +119,8 @@ html[data-big-text] {
 }
 
 body {
-  background: #f8fafc;
-  color: #0f172a;
+  background: var(--color-page);
+  color: var(--color-ink);
   line-height: 1.4;
   overflow-wrap: break-word;
 }
@@ -42,12 +131,16 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid #1d4ed8;
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
 dialog::backdrop {
   background: rgb(15 23 42 / 0.65);
+}
+
+html[data-theme='oscuro'] dialog::backdrop {
+  background: rgb(2 6 23 / 0.8);
 }
 
 body:has(dialog[open]) {

@@ -33,12 +33,12 @@ export function FavoriteDialog({ favorite, onChoose, onClose }: Props) {
                 aria-pressed={selected}
                 onClick={() => choose(team.id)}
                 className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-3 py-2 text-left text-lg font-bold ${
-                  selected ? 'border-amber-500 bg-amber-50' : 'border-slate-300 bg-white'
+                  selected ? 'border-amber-500 bg-warn' : 'border-line bg-card'
                 }`}
               >
                 <Crest team={team} size={36} />
                 <span className="mr-auto">{team.name}</span>
-                {selected && <Check aria-hidden size={26} className="text-amber-700" />}
+                {selected && <Check aria-hidden size={26} className="text-star" />}
               </button>
             </li>
           );
@@ -48,7 +48,7 @@ export function FavoriteDialog({ favorite, onChoose, onClose }: Props) {
         <button
           type="button"
           onClick={() => choose(null)}
-          className="mt-4 min-h-14 w-full rounded-xl border-2 border-slate-400 font-bold"
+          className="mt-4 min-h-14 w-full rounded-xl border-2 border-line-strong font-bold"
         >
           Quitar mi equipo
         </button>
